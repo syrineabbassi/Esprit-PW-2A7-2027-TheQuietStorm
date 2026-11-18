@@ -69,7 +69,7 @@ The platform is organized into six modules.
 
 | # | Module | Description |
 |---|--------|-------------|
-| 1 | **Administration** | Back office to manage users, roles, content and platform resources. |
+| 1 | **Seeds of positivity** |users discover uplifting affirmations that encourage self-confidence, self-love, and personal growth. |
 | 2 | **Emotional Weather** | Users log their daily emotional state through a symbolic weather metaphor. |
 | 3 | **5 Minutes Safe Space** | Short breathing, relaxation and meditation exercises, organized by category, duration and level. |
 | 4 | **Letters to Myself** | A private space to write letters to oneself, with writing prompts. |
@@ -190,7 +190,7 @@ Relationship: one category contains zero or many exercises (0,N), and each exerc
 
 | Student | Module | Responsibility |
 |---------|--------|----------------|
-| Molka Miadi | Administration | Manage users, roles and content. |
+| Molka Miadi | Seeds of positivity | creating positive affirmations that inspire self-confidence and growth. |
 | Khalil Jarboui | Emotional Weather | Track users' moods and emotions. |
 | Syrine Abbassi | 5 Minutes Safe Space | Breathing and relaxation exercises. |
 | Fatma Ben Hlima | Letters to Myself | Personal letters and writing prompts. |
