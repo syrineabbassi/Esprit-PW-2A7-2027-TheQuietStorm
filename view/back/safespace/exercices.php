@@ -1,32 +1,16 @@
 <?php
 /**
  * view/back/safespace/exercices.php : liste des exercices, recherche, filtres, tri (Sirine).
+ * Attend : $filtres, $exercices (ExerciceModel[]), $categories (CategorieModel[]), $stats, $csrfToken
  */
-require_once __DIR__ . '/../../../config.php';
-require_once __DIR__ . '/../../../model/Exercice.php';
-require_once __DIR__ . '/../../../model/Categorie.php';
-requireAdmin();
-
-$f = [
-    'q'         => trim($_GET['q'] ?? ''),
-    'categorie' => (int) ($_GET['categorie'] ?? 0),
-    'niveau'    => $_GET['niveau'] ?? '',
-    'tri'       => $_GET['tri'] ?? '',
-];
-$exercices  = Exercice::search($f);
-$categories = Categorie::all();
-$stats      = Exercice::statsParCategorie();
-
-$title  = 'Safe Space · Exercices';
-$active = 'exercices';
-require __DIR__ . '/../_nav.php';
+ob_start();
 ?>
 <div class="stats-grid">
     <?php foreach ($stats as $s): ?>
         <div class="stat-card">
-            <div class="label"><?= e($s['nom_categorie']) ?></div>
+            <div class="label"><?= htmlspecialchars($s['nom_categorie'], ENT_QUOTES, 'UTF-8') ?></div>
             <div class="value"><?= (int) $s['nb'] ?></div>
-            <div class="small muted">durée moyenne : <?= e($s['duree_moy']) ?> min</div>
+            <div class="small muted">durée moyenne : <?= htmlspecialchars((string) $s['duree_moy'], ENT_QUOTES, 'UTF-8') ?> min</div>
         </div>
     <?php endforeach; ?>
 </div>
@@ -34,60 +18,65 @@ require __DIR__ . '/../_nav.php';
 <div class="card">
     <div class="card-head">
         <h2>Exercices (<?= count($exercices) ?>)</h2>
-        <a class="btn" href="<?= BASE_URL ?>/view/back/safespace/exercice_form.php">+ Ajouter un exercice</a>
+        <a class="btn" href="index.php?action=exercice_form">+ Ajouter un exercice</a>
     </div>
 
-    <form method="GET" class="filters">
-        <input type="text" name="q" placeholder="Rechercher un exercice" value="<?= e($f['q']) ?>">
+    <form method="GET" action="index.php" class="filters">
+        <input type="hidden" name="action" value="admin_exercices">
+        <input type="text" name="q" placeholder="Rechercher un exercice"
+               value="<?= htmlspecialchars($filtres['q'], ENT_QUOTES, 'UTF-8') ?>">
         <select name="categorie">
             <option value="">Toutes les catégories</option>
-            <?php foreach ($categories as $c): ?>
-                <option value="<?= (int) $c['id_categorie'] ?>" <?= $f['categorie'] === (int) $c['id_categorie'] ? 'selected' : '' ?>>
-                    <?= e($c['nom_categorie']) ?>
+            <?php foreach ($categories as $c): /** @var CategorieModel $c */ ?>
+                <option value="<?= $c->getId() ?>" <?= $filtres['categorie'] === $c->getId() ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($c->getNomCategorie(), ENT_QUOTES, 'UTF-8') ?>
                 </option>
             <?php endforeach; ?>
         </select>
         <select name="niveau">
             <option value="">Tous les niveaux</option>
-            <?php foreach (Exercice::NIVEAUX as $k => $lib): ?>
-                <option value="<?= e($k) ?>" <?= $f['niveau'] === $k ? 'selected' : '' ?>><?= e($lib) ?></option>
+            <?php foreach (ExerciceModel::NIVEAUX as $cle => $libelle): ?>
+                <option value="<?= $cle ?>" <?= $filtres['niveau'] === $cle ? 'selected' : '' ?>><?= $libelle ?></option>
             <?php endforeach; ?>
         </select>
         <select name="tri">
             <option value="">Tri par catégorie</option>
-            <option value="nom" <?= $f['tri'] === 'nom' ? 'selected' : '' ?>>Nom (A→Z)</option>
-            <option value="duree" <?= $f['tri'] === 'duree' ? 'selected' : '' ?>>Durée</option>
-            <option value="recent" <?= $f['tri'] === 'recent' ? 'selected' : '' ?>>Plus récents</option>
+            <option value="nom" <?= $filtres['tri'] === 'nom' ? 'selected' : '' ?>>Nom (A→Z)</option>
+            <option value="duree" <?= $filtres['tri'] === 'duree' ? 'selected' : '' ?>>Durée</option>
+            <option value="recent" <?= $filtres['tri'] === 'recent' ? 'selected' : '' ?>>Plus récents</option>
         </select>
         <button type="submit" class="btn btn-small">Filtrer</button>
-        <a class="btn btn-small btn-ghost" href="<?= BASE_URL ?>/view/back/safespace/exercices.php">Réinitialiser</a>
+        <a class="btn btn-small btn-ghost" href="index.php?action=admin_exercices">Réinitialiser</a>
     </form>
 
     <table>
         <thead><tr><th>Image</th><th>Nom</th><th>Catégorie</th><th>Durée</th><th>Niveau</th><th>Actions</th></tr></thead>
         <tbody>
-        <?php if (!$exercices): ?>
+        <?php if (empty($exercices)): ?>
             <tr><td colspan="6" class="muted">Aucun exercice trouvé.</td></tr>
         <?php endif; ?>
-        <?php foreach ($exercices as $x): ?>
+        <?php foreach ($exercices as $x): /** @var ExerciceModel $x */ ?>
             <tr>
                 <td>
-                    <?php if ($x['image']): ?>
-                        <img class="thumb" src="<?= BASE_URL ?>/assets/uploads/exercices/<?= e($x['image']) ?>" alt="">
+                    <?php if ($x->getImage()): ?>
+                        <img class="thumb" src="assets/uploads/exercices/<?= htmlspecialchars($x->getImage(), ENT_QUOTES, 'UTF-8') ?>" alt="">
                     <?php else: ?>
-                        <span class="thumb thumb-empty"><?= e($x['icone'] ?? '') ?></span>
+                        <span class="thumb thumb-empty"><?= htmlspecialchars($x->getIcone() ?? '', ENT_QUOTES, 'UTF-8') ?></span>
                     <?php endif; ?>
                 </td>
-                <td><strong><?= e($x['nom_exercice']) ?></strong><br><span class="small muted"><?= e($x['description']) ?></span></td>
-                <td><?= e($x['nom_categorie']) ?></td>
-                <td><?= (int) $x['duree'] ?> min</td>
-                <td><span class="badge badge-<?= e($x['niveau']) ?>"><?= e(Exercice::NIVEAUX[$x['niveau']]) ?></span></td>
+                <td>
+                    <strong><?= htmlspecialchars($x->getNomExercice(), ENT_QUOTES, 'UTF-8') ?></strong><br>
+                    <span class="small muted"><?= htmlspecialchars($x->getDescription(), ENT_QUOTES, 'UTF-8') ?></span>
+                </td>
+                <td><?= htmlspecialchars($x->getNomCategorie(), ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= $x->getDuree() ?> min</td>
+                <td><span class="badge badge-<?= $x->getNiveau() ?>"><?= ExerciceModel::NIVEAUX[$x->getNiveau()] ?></span></td>
                 <td class="actions">
-                    <a class="btn btn-small btn-ghost" href="<?= BASE_URL ?>/view/back/safespace/exercice_form.php?id=<?= (int) $x['id_exercice'] ?>">Modifier</a>
-                    <form method="POST" class="confirm-delete" data-message="Supprimer l’exercice « <?= e($x['nom_exercice']) ?> » ?"
-                          action="<?= BASE_URL ?>/controller/ExerciceController.php?action=delete">
-                        <?= csrfField() ?>
-                        <input type="hidden" name="id_exercice" value="<?= (int) $x['id_exercice'] ?>">
+                    <a class="btn btn-small btn-ghost" href="index.php?action=exercice_form&amp;id=<?= $x->getId() ?>">Modifier</a>
+                    <form method="POST" class="confirm-delete" action="index.php?action=exercice_delete"
+                          data-message="Supprimer l’exercice « <?= htmlspecialchars($x->getNomExercice(), ENT_QUOTES, 'UTF-8') ?> » ?">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                        <input type="hidden" name="id_exercice" value="<?= $x->getId() ?>">
                         <button type="submit" class="btn btn-small btn-danger">Supprimer</button>
                     </form>
                 </td>
@@ -96,4 +85,8 @@ require __DIR__ . '/../_nav.php';
         </tbody>
     </table>
 </div>
-<?php require __DIR__ . '/../_footer.php'; ?>
+<?php
+$content    = ob_get_clean();
+$title      = 'Safe Space · Exercices';
+$activePage = 'exercices';
+require __DIR__ . '/../layout_admin.php';

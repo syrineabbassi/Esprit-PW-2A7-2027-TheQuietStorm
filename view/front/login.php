@@ -1,31 +1,28 @@
 <?php
 /**
  * view/front/login.php : formulaire de connexion (Sirine).
- * Aucun SQL ici : le formulaire est envoyé à AuthController.php?action=login.
+ * Attend : $errors (string[]), $email (string), $csrfToken
  */
-require_once __DIR__ . '/../../config.php';
-
-// Déjà connecté ? On renvoie vers son espace.
-if (currentUser()) {
-    redirect('index.php');
-}
-
-$oldEmail = $_SESSION['old_email'] ?? '';
-unset($_SESSION['old_email']);
-$title = 'Connexion';
-require __DIR__ . '/_header.php';
+ob_start();
 ?>
 <section class="auth-card">
     <p class="eyebrow">ESPACE PERSONNEL</p>
     <h1>Bon retour parmi nous</h1>
     <p class="muted">Prenez un moment pour vous. Connectez-vous pour continuer.</p>
 
-    <form id="loginForm" method="POST"
-          action="<?= BASE_URL ?>/controller/AuthController.php?action=login" novalidate>
-        <?= csrfField() ?>
+    <?php if (!empty($errors)): ?>
+        <div class="flash flash-error">
+            <?php foreach ($errors as $error): ?>
+                <div><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <form id="loginForm" method="POST" action="index.php?action=login" novalidate>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
         <label for="email">Email</label>
-        <input type="text" id="email" name="email" value="<?= e($oldEmail) ?>"
+        <input type="text" id="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
                placeholder="exemple@mail.com" autocomplete="email">
         <small class="error" id="emailError"></small>
 
@@ -40,9 +37,12 @@ require __DIR__ . '/_header.php';
     </form>
 
     <div class="auth-links">
-        <a href="<?= BASE_URL ?>/view/front/forgot_password.php">Mot de passe oublié ?</a>
+        <a href="index.php?action=forgot">Mot de passe oublié ?</a>
         <span>·</span>
-        <a href="<?= BASE_URL ?>/view/front/register.php">Créer un compte</a>
+        <a href="index.php?action=register">Créer un compte</a>
     </div>
 </section>
-<?php require __DIR__ . '/_footer.php'; ?>
+<?php
+$content = ob_get_clean();
+$title   = 'Connexion';
+require __DIR__ . '/layout.php';
