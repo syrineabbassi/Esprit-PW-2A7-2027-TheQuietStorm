@@ -18,6 +18,7 @@ $flash = getFlash();
         <?php if (estConnecte()) { ?>
             <a href="accueil.php">Accueil</a>
             <a href="safespace.php">5 min Safe Space</a>
+            <a href="../../Controller/SuiviController.php?action=index">Invisible Cycle</a>
             <?php if ($_SESSION['role'] === 'admin') { ?>
                 <a href="../BackOffice/dashboard.php">Back office</a>
             <?php } ?>

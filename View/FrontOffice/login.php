@@ -59,7 +59,7 @@ require __DIR__ . '/header.php';
     </form>
 
     <div class="auth-links">
-        <a href="forgotPassword.php">Mot de passe oublié ?</a>
+        <a href="../../Controller/AuthController.php?action=forgot">Mot de passe oublié ?</a>
         <span>·</span>
         <a href="register.php">Créer un compte</a>
     </div>
