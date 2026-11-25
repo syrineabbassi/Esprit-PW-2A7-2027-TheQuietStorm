@@ -1,0 +1,51 @@
+/* =====================================================================
+   assets/css/safespace.css : module 5 Minutes Safe Space (Sirine)
+   ===================================================================== */
+
+/* Niveaux */
+.badge-debutant      { background: #e3ead9; color: var(--mountain); }
+.badge-intermediaire { background: #efe6cf; color: var(--olive); }
+.badge-avance        { background: #ead9e3; color: var(--aubergine); }
+
+/* Miniatures (back) */
+.thumb { width: 56px; height: 56px; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; }
+.thumb-empty { background: var(--creme); font-size: 1.5rem; }
+.icon-cell { font-size: 1.4rem; }
+.current-image { display: flex; align-items: center; gap: .5rem; margin: .4rem 0; }
+
+/* Filtres par catégorie (front) */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.chip { padding: .35rem .9rem; border: 1px solid var(--taupe); border-radius: 20px; text-decoration: none; color: var(--aubergine); background: #fffdf6; }
+.chip.active, .chip:hover { background: var(--mountain); border-color: var(--mountain); color: var(--creme); }
+
+/* Cartes d'exercices */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.3rem; }
+.exo-card { background: #fffdf6; border: 1px solid var(--asperge); text-decoration: none; color: inherit; display: flex; flex-direction: column;
+            transition: transform .2s, box-shadow .2s; }
+.exo-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--asperge); }
+.exo-visual { height: 150px; background: var(--pine); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.exo-visual img { width: 100%; height: 100%; object-fit: cover; }
+.rings { width: 110px; height: 110px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.4rem;
+         box-shadow: 0 0 0 10px var(--mountain), 0 0 0 20px var(--olive), 0 0 0 30px rgba(126,141,107,.4); }
+.exo-body { padding: 1rem 1.1rem 1.2rem; }
+.exo-body h3 { margin: .3rem 0; }
+
+/* Détail + lecteur */
+.back-link { display: inline-block; margin-bottom: 1rem; text-decoration: none; }
+.exo-detail { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
+.exo-image { width: 100%; max-height: 260px; object-fit: cover; margin: 1rem 0; }
+.steps li { margin-bottom: .6rem; }
+.exo-player { background: var(--pine); color: var(--creme); padding: 2rem; text-align: center; position: sticky; top: 1rem; }
+.breath { width: 180px; height: 180px; margin: 1rem auto 1.5rem; border-radius: 50%; background: var(--mountain);
+          display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.3rem;
+          box-shadow: 0 0 0 12px rgba(126,141,107,.35); transform: scale(.8); transition: transform 4s ease-in-out, background 1s; }
+.breath.inhale { transform: scale(1.1); background: var(--eucalyptus); }
+.breath.hold   { transform: scale(1.1); background: var(--mountain); }
+.breath.exhale { transform: scale(.75); background: var(--olive); }
+.timer { font-family: var(--serif); font-size: 3rem; letter-spacing: .1em; color: var(--asperge); }
+.player-actions { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
+.exo-player .btn { background: var(--creme); color: var(--pine); border-color: var(--creme); }
+.exo-player .btn-ghost { background: transparent; color: var(--creme); }
+.exo-player .muted { color: var(--asperge); }
+
+@media (max-width: 800px) { .exo-detail { grid-template-columns: 1fr; } }
