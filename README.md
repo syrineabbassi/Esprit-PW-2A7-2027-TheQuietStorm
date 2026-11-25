@@ -69,12 +69,12 @@ The platform is organized into six modules.
 
 | # | Module | Description |
 |---|--------|-------------|
-| 1 | **Seeds of positivity** |users discover uplifting affirmations that encourage self-confidence, self-love, and personal growth. |
-| 2 | **Emotional Weather** | Users log their daily emotional state through a symbolic weather metaphor. |
-| 3 | **5 Minutes Safe Space** | Short breathing, relaxation and meditation exercises, organized by category, duration and level. |
-| 4 | **Letters to Myself** | A private space to write letters to oneself, with writing prompts. |
-| 5 | **Invisible Cycle** | An interactive walkthrough of the stages of the addiction cycle. |
-| 6 | **Beyond the Streak** | Track and celebrate personal progress, efforts and achievements. |
+| 1 | **Rendez-vous** |appointment booking |
+| 2 | **Météo Emotionnelle** | Users log their daily emotional state through a symbolic weather metaphor. |
+| 3 | **5 min de calme** | Short breathing, relaxation and meditation exercises, organized by category, duration and level. |
+| 4 | **Forum** | A private space to write blogs and share with others. |
+| 5 | **Suivi d'addiction** | An interactive walkthrough of the stages of the addiction cycle. |
+| 6 | **Evénéments** | event management. |
 
 The platform has two parts:
 
@@ -190,12 +190,12 @@ Relationship: one category contains zero or many exercises (0,N), and each exerc
 
 | Student | Module | Responsibility |
 |---------|--------|----------------|
-| Molka Miadi | Seeds of positivity | creating positive affirmations that inspire self-confidence and growth. |
-| Khalil Jarboui | Emotional Weather | Track users' moods and emotions. |
-| Syrine Abbassi | 5 Minutes Safe Space | Breathing and relaxation exercises. |
-| Fatma Ben Hlima | Letters to Myself | Personal letters and writing prompts. |
-| Meriem Houas | Invisible Cycle | Interactive journey through the addiction cycle. |
-| Mehdi Snoussi | Beyond the Streak | Progress tracking and personal achievements. |
+| Molka Miadi |Rendz-vous| manages the appointment booking |
+| Khalil Jarboui | météo émotionnelle | Track users' moods and emotions. |
+| Syrine Abbassi | 5 minutes de calm | Breathing and relaxation exercises. |
+| Fatma Ben Hlima | Forum | Personal letters and writing prompts. |
+| Meriem Houas | suivi d'addiction| Interactive journey through the addiction cycle. |
+| Mehdi Snoussi | évenements | event management. |
 
 ---
 
