@@ -1,0 +1,20 @@
+# Fichiers confidentiels
+/storage/*.log
+.env
+.env.local
+
+# Fichiers de test temporaires
+/test.php
+/login_test.php
+/login_user_test.php
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+# Configuration de VS Code
+.vscode/
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db

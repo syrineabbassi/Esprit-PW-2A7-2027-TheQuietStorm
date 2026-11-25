@@ -20,6 +20,13 @@ $page  = $page ?? '';
         <a class="<?= $page === 'dashboard' ? 'active' : '' ?>" href="dashboard.php">Tableau de bord</a>
         <p class="nav-title">Utilisateurs</p>
         <a class="<?= $page === 'loginLog' ? 'active' : '' ?>" href="loginLog.php">Journal des connexions</a>
+        <a href="../../Controller/UserController.php?action=users">Gestion des utilisateurs</a>
+        <a href="../../Controller/UserController.php?action=resetHistory">Historique des reinitialisations</a>
+
+        <p class="nav-title">Invisible Cycle</p>
+        <a href="../../Controller/SuiviController.php?action=admin">Suivis</a>
+        <a href="../../Controller/SuiviController.php?action=statistiques">Statistiques des suivis</a>
+
         <p class="nav-title">5 min Safe Space</p>
         <a class="<?= $page === 'categories' ? 'active' : '' ?>" href="categorieList.php">Catégories</a>
         <a class="<?= $page === 'exercices' ? 'active' : '' ?>" href="exerciceList.php">Exercices</a>
