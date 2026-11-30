@@ -42,26 +42,30 @@
         if (tick) {                          // déjà en cours -> pause
             stop();
             startBtn.textContent = 'Reprendre';
-            text.textContent = 'Pause';
-            breath.className = 'breath';
+            if (breath) {
+                text.textContent = 'Pause';
+                breath.className = 'breath';
+            }
             return;
         }
         if (remaining <= 0) reset();
         startBtn.textContent = 'Pause';
         doneMsg.hidden = true;
-        setPhase(total - remaining);
+        if (breath) setPhase(total - remaining);
         tick = setInterval(function () {
             remaining--;
             timerEl.textContent = format(remaining);
             if (remaining <= 0) {
                 stop();
-                text.textContent = 'Terminé';
-                breath.className = 'breath';
+                if (breath) {
+                    text.textContent = 'Terminé';
+                    breath.className = 'breath';
+                }
                 startBtn.textContent = 'Commencer';
                 doneMsg.hidden = false;
                 return;
             }
-            setPhase(total - remaining);
+            if (breath) setPhase(total - remaining);
         }, 1000);
     }
 
@@ -69,8 +73,10 @@
         stop();
         remaining = total;
         timerEl.textContent = format(remaining);
-        text.textContent = 'Prêt(e) ?';
-        breath.className = 'breath';
+        if (breath) {
+            text.textContent = 'Prêt(e) ?';
+            breath.className = 'breath';
+        }
         startBtn.textContent = 'Commencer';
         doneMsg.hidden = true;
     }

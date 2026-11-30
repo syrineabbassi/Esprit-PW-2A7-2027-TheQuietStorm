@@ -19,8 +19,8 @@ require __DIR__ . '/header.php';
 ?>
 <section class="hero hero-small">
     <p class="eyebrow">5 MINUTES SAFE SPACE</p>
-    <h1>Respirer, se poser.</h1>
-    <p class="muted">Des exercices courts de respiration, de relaxation et de méditation.</p>
+    <h1>Découvrez ce qui vous fait du bien.</h1>
+    <p class="muted">Des activités courtes à explorer selon vos envies et vos besoins.</p>
 </section>
 
 <div class="chips">

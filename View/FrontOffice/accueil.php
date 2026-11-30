@@ -6,10 +6,11 @@ exigerConnexion();
 $titre = 'Accueil';
 require __DIR__ . '/header.php';
 ?>
-<section class="hero">
-    <p class="eyebrow">BONJOUR, ET BIENVENUE</p>
-    <h1>Aujourd’hui, comment allez-vous, <?= htmlspecialchars($_SESSION['pseudo']) ?> ?</h1>
-    <p class="muted">Un espace pour écouter ce que vous ressentez, comprendre et avancer.</p>
-    <a class="btn" href="safespace.php">Prendre 5 minutes pour moi</a>
+<section class="home-hero">
+    <div class="home-hero-content">
+        <h1>Aujourd’hui,<br>comment allez-vous&nbsp;?</h1>
+        <p class="home-intro">Un espace pour prendre un moment pour vous, explorer ce qui vous aide et avancer à votre rythme.</p>
+        <a class="btn home-cta" href="safespace.php">Découvrir le Safe Space <span aria-hidden="true">→</span></a>
+    </div>
 </section>
 <?php require __DIR__ . '/footer.php'; ?>

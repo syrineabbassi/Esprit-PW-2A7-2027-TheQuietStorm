@@ -5,7 +5,7 @@
 </footer>
 <script src="../../assets/js/validation.js"></script>
 <?php if (!empty($scriptSafeSpace)) { ?>
-    <script src="../../assets/js/safespace.js"></script>
+    <script src="../../assets/js/safespace.js?v=<?= filemtime(__DIR__ . '/../../assets/js/safespace.js') ?>"></script>
 <?php } ?>
 </body>
 </html>

@@ -100,3 +100,7 @@ INSERT IGNORE INTO exercice (id_exercice, nom_exercice, description, duree, inst
  'Fermez les yeux.\nPortez l’attention sur le sommet de la tête.\nDescendez lentement vers le visage, le cou, les épaules.\nContinuez jusqu’aux pieds sans rien changer.\nAccueillez chaque sensation sans la juger.', 'intermediaire', 3),
 (5, 'Ancrage 5-4-3-2-1', 'Revenir au présent grâce aux cinq sens.', 2,
  'Nommez 5 choses que vous voyez.\nNommez 4 choses que vous pouvez toucher.\nNommez 3 sons que vous entendez.\nNommez 2 odeurs.\nNommez 1 goût.', 'debutant', 3);
+
+INSERT IGNORE INTO exercice (id_exercice, nom_exercice, description, duree, instructions, niveau, id_categorie) VALUES
+(6, 'Détente musculaire en vagues', 'Relâcher progressivement les tensions par des contractions douces et ciblées.', 5,
+ 'Installez-vous assis ou allongé, dans une position confortable. Évitez tout mouvement douloureux.\nContractez doucement les mains et les avant-bras pendant 5 secondes, puis relâchez pendant 10 secondes.\nHaussez légèrement les épaules pendant 5 secondes, puis relâchez-les pendant 10 secondes.\nContractez doucement les jambes et les pieds pendant 5 secondes, puis relâchez pendant 10 secondes.\nDétendez le visage sans serrer la mâchoire, puis parcourez mentalement le corps en laissant chaque zone se relâcher.', 'avance', 2);

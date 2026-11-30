@@ -33,6 +33,7 @@
 
             var pass = document.getElementById('mot_de_passe').value;
             if (pass === '') ok = showError('mot_de_passe', 'Le mot de passe est obligatoire.') && ok;
+            else if (Array.from(pass).length < 8) ok = showError('mot_de_passe', 'Le mot de passe doit contenir au moins 8 caractères.') && ok;
             else showError('mot_de_passe', '');
             return ok;
         };

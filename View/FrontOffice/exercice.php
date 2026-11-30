@@ -11,6 +11,9 @@ if (!$exercice) {
     exit;
 }
 $etapes = array_filter(explode("\n", $exercice['instructions']));
+$categorie = mb_strtolower(trim($exercice['nom_categorie']), 'UTF-8');
+$estRespiration = $categorie === 'respiration';
+$classeIndice = $categorie === 'relaxation' ? 'relaxation' : ($categorie === 'méditation' ? 'meditation' : 'autre');
 
 $titre = $exercice['nom_exercice'];
 $scriptSafeSpace = true;
@@ -41,7 +44,13 @@ require __DIR__ . '/header.php';
     </div>
 
     <div class="exo-player">
-        <div class="breath" id="breath"><span id="breathText">Prêt(e) ?</span></div>
+        <?php if ($estRespiration) { ?>
+            <div class="breath" id="breath"><span id="breathText">Prêt(e) ?</span></div>
+        <?php } else { ?>
+            <div class="exercise-cue cue-<?= htmlspecialchars($classeIndice) ?>" aria-live="polite">
+                <span class="exercise-cue-icon" aria-hidden="true"><?= htmlspecialchars($exercice['icone'] ?: '🌿') ?></span>
+            </div>
+        <?php } ?>
         <div class="timer" id="timer" data-minutes="<?= (int) $exercice['duree'] ?>">
             <?= str_pad((string) (int) $exercice['duree'], 2, '0', STR_PAD_LEFT) ?>:00
         </div>
