@@ -42,7 +42,7 @@ require __DIR__ . '/header.php';
 <div class="card">
     <div class="card-head">
         <h2>Exercices (<?= count($list) ?>)</h2>
-        <a class="btn" href="addExercice.php">+ Ajouter un exercice</a>
+        <a class="btn list-add-button" href="addExercice.php">+ Ajouter un exercice</a>
     </div>
 
     <form method="GET" class="filters">

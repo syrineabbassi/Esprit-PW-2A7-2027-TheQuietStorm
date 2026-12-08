@@ -14,9 +14,7 @@ $page  = $page ?? '';
 </head>
 <body class="back">
 <aside class="sidebar">
-    <div class="sidebar-brand">
-        <div class="logo">THE QUIET <span>STORM</span></div>
-    </div>
+    <div class="logo">THE QUIET <span>STORM</span></div>
     <nav>
         <a class="<?= $page === 'dashboard' ? 'active' : '' ?>" href="dashboard.php">Tableau de bord</a>
         <a class="<?= $page === 'loginLog' ? 'active' : '' ?>" href="loginLog.php">Journal des connexions</a>

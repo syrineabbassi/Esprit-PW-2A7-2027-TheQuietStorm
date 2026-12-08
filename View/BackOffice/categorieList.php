@@ -1,5 +1,5 @@
 <?php
-// LEFT JOIN : toutes les catégories + nombre d'exercices (0 si vide) (Sirine)
+// Catégories : CRUD (liste + suppression) + statistiques (Sirine)
 require_once __DIR__ . '/../../session.php';
 require_once __DIR__ . '/../../Controller/CategorieC.php';
 exigerAdmin();
@@ -15,6 +15,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
 }
 $list = $categorieC->listeCategories();
 
+// ---------- STATISTIQUES ----------
+
+$stats   = $categorieC->statistiquesCategories();
+$globales = $categorieC->statistiquesGlobales();
+
+// Valeur max pour calculer la longueur des barres
+$max = 0;
+foreach ($stats as $c) {
+    $max = max($max, (int) $c['nb_exercices']);
+}
+
+// Couleurs de la charte (une par catégorie)
+$couleurs = ['#3B5226', '#6B3A5B', '#B39F86', '#0B3C5D', '#6B2430', '#7E8D6B', '#451437', '#D8C79B'];
+
+// Camembert : on construit un "conic-gradient" CSS avec les pourcentages cumulés
+$parts = [];
+$debut = 0;
+foreach ($stats as $i => $c) {
+    if ($c['nb_exercices'] == 0) {
+        continue;
+    }
+    $fin = $debut + (float) $c['pourcentage'];
+    $parts[] = $couleurs[$i % count($couleurs)] . " {$debut}% {$fin}%";
+    $debut = $fin;
+}
+$camembert = $parts ? 'conic-gradient(' . implode(', ', $parts) . ')' : '#e2dccd';
+
+
 $titre = 'Safe Space · Catégories';
 $page  = 'categories';
 require __DIR__ . '/header.php';
@@ -22,7 +50,11 @@ require __DIR__ . '/header.php';
 <div class="card">
     <div class="card-head">
         <h2>Catégories (<?= count($list) ?>)</h2>
-        <a class="btn" href="addCategorie.php">+ Ajouter une catégorie</a>
+        <div class="category-list-actions">
+            <a class="btn btn-small btn-ghost" href="exportCategories.php?format=pdf">PDF</a>
+            <a class="btn btn-small btn-ghost" href="exportCategories.php?format=csv">CSV / Excel</a>
+            <a class="btn list-add-button" href="addCategorie.php">+ Ajouter une catégorie</a>
+        </div>
     </div>
     <table>
         <tr>
@@ -50,6 +82,72 @@ require __DIR__ . '/header.php';
                     <button type="submit" class="btn btn-small btn-danger">Supprimer</button>
                 </form>
             </td>
+        </tr>
+        <?php } ?>
+    </table>
+</div>
+
+<!-- ================= STATISTIQUES ================= -->
+<h2 class="section-title">Statistiques des catégories</h2>
+<div class="two-cols stat-cols">
+    <!-- Camembert : répartition des exercices -->
+    <div class="card">
+        <h2>Répartition des exercices</h2>
+        <?php if ((int) $globales['nb_exercices'] === 0) { ?>
+            <p class="muted">Aucun exercice pour le moment.</p>
+        <?php } else { ?>
+            <div class="pie" style="background: <?= $camembert ?>;"></div>
+            <ul class="legend">
+                <?php foreach ($stats as $i => $c) { if ($c['nb_exercices'] == 0) continue; ?>
+                    <li>
+                        <span class="dot" style="background: <?= $couleurs[$i % count($couleurs)] ?>;"></span>
+                        <?= htmlspecialchars($c['nom_categorie']) ?> : <strong><?= htmlspecialchars($c['pourcentage']) ?> %</strong>
+                    </li>
+                <?php } ?>
+            </ul>
+        <?php } ?>
+    </div>
+
+    <!-- Barres : nombre d'exercices par catégorie -->
+    <div class="card">
+        <h2>Nombre d’exercices par catégorie</h2>
+        <?php foreach ($stats as $i => $c) {
+            $largeur = $max > 0 ? round($c['nb_exercices'] * 100 / $max) : 0; ?>
+            <div class="bar-row">
+                <span class="bar-label"><?= htmlspecialchars(trim($c['icone'] . ' ' . $c['nom_categorie'])) ?></span>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: <?= $largeur ?>%; background: <?= $couleurs[$i % count($couleurs)] ?>;"></div>
+                </div>
+                <span class="bar-value"><?= (int) $c['nb_exercices'] ?></span>
+            </div>
+        <?php } ?>
+    </div>
+</div>
+
+<!-- Tableau détaillé -->
+<div class="card">
+    <h2>Détail par catégorie</h2>
+    <table>
+        <tr>
+            <th>Catégorie</th>
+            <th>Nb exercices</th>
+            <th>Pourcentage</th>
+            <th>Durée moyenne</th>
+            <th>Durée totale</th>
+            <th>Débutant</th>
+            <th>Intermédiaire</th>
+            <th>Avancé</th>
+        </tr>
+        <?php foreach ($stats as $c) { ?>
+        <tr>
+            <td><strong><?= htmlspecialchars(trim($c['icone'] . ' ' . $c['nom_categorie'])) ?></strong></td>
+            <td><?= (int) $c['nb_exercices'] ?></td>
+            <td><?= htmlspecialchars($c['pourcentage']) ?> %</td>
+            <td><?= htmlspecialchars($c['duree_moyenne']) ?> min</td>
+            <td><?= (int) $c['duree_totale'] ?> min</td>
+            <td><?= (int) $c['nb_debutant'] ?></td>
+            <td><?= (int) $c['nb_intermediaire'] ?></td>
+            <td><?= (int) $c['nb_avance'] ?></td>
         </tr>
         <?php } ?>
     </table>

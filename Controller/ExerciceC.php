@@ -169,12 +169,7 @@ class ExerciceC
         return [$nom, null];
     }
 
-    public function supprimerImage($nom)
-    {
-        if ($nom && is_file(self::DOSSIER_IMAGES . basename($nom))) {
-            unlink(self::DOSSIER_IMAGES . basename($nom));
-        }
-    }
+  
 
     public function addExercice(Exercice $exercice)
     {

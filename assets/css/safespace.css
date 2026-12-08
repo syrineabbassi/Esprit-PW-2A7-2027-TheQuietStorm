@@ -42,8 +42,6 @@
 .breath.inhale { transform: scale(1.1); background: var(--eucalyptus); }
 .breath.hold   { transform: scale(1.1); background: var(--mountain); }
 .breath.exhale { transform: scale(.75); background: var(--olive); }
-.exercise-cue { min-height: 180px; margin: 1rem auto 1.5rem; display: flex; align-items: center; justify-content: center; }
-.exercise-cue-icon { font-size: 2.5rem; line-height: 1; }
 .timer { font-family: var(--serif); font-size: 3rem; letter-spacing: .1em; color: var(--asperge); }
 .player-actions { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
 .exo-player .btn { background: var(--creme); color: var(--pine); border-color: var(--creme); }
@@ -51,3 +49,16 @@
 .exo-player .muted { color: var(--asperge); }
 
 @media (max-width: 800px) { .exo-detail { grid-template-columns: 1fr; } }
+
+/* Statistiques des catégories */
+.small-value { font-size: 1.2rem !important; }
+.stat-cols { grid-template-columns: 1fr 1.4fr; }
+.pie { width: 200px; height: 200px; border-radius: 50%; margin: 1rem auto; }
+.legend { list-style: none; padding: 0; margin: 0; }
+.legend li { margin: .3rem 0; display: flex; align-items: center; gap: .5rem; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr 30px; align-items: center; gap: .6rem; margin: .7rem 0; }
+.bar-track { background: #f1ede3; height: 18px; border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; transition: width .6s; }
+.bar-value { text-align: right; font-weight: bold; }
+.section-title { margin-top: 2rem; color: var(--pine); }
