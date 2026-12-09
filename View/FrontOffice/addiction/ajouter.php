@@ -52,6 +52,9 @@ requireLogin();
             <a href="<?= e($base) ?>?action=historique">
                 Historique
             </a>
+            <a href="<?= e($base) ?>?action=journal">
+    Mon journal
+</a>
 
         </nav>
 

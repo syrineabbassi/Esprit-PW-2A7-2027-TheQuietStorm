@@ -125,4 +125,36 @@ class Progression
 
         return $query->fetchAll();
     }
+
+    // Enregistrer une recompense unique
+    public static function choisirRecompense(
+        $id_progression,
+        $id_user,
+        $carte
+    ) {
+        if (!in_array($carte, [1, 2, 3], true)) {
+            return false;
+        }
+
+        $db = config::getConnexion();
+
+        $query = $db->prepare(
+            "UPDATE progression
+             SET carte_recompense = :carte,
+                 date_recompense = NOW()
+             WHERE id_progression = :id_progression
+             AND id_user = :id_user
+             AND carte_recompense IS NULL"
+        );
+
+        $query->execute([
+            'carte' => $carte,
+            'id_progression' => $id_progression,
+            'id_user' => $id_user
+        ]);
+
+        return $query->rowCount() === 1;
+    }
+
+    
 }

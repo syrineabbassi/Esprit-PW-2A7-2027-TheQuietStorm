@@ -54,6 +54,9 @@ $error = !empty($error) ? $error : $flashError;
         <a href="<?= e($base) ?>?action=historique">
             Historique
         </a>
+        <a href="<?= e($base) ?>?action=journal">
+    Mon journal
+</a>
 
     </nav>
 

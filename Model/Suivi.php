@@ -206,4 +206,29 @@ class Suivi
 
         return $query->fetchAll();
     }
+        public static function findByPeriod(
+        $id_user,
+        $date_debut,
+        $date_fin
+    ) {
+        $db = config::getConnexion();
+
+        $query = $db->prepare(
+            "SELECT s.*, p.objectif_personnel
+             FROM suivi s
+             INNER JOIN progression p
+             ON s.id_progression = p.id_progression
+             WHERE p.id_user = :id_user
+             AND s.date_activite BETWEEN :date_debut AND :date_fin
+             ORDER BY s.date_activite ASC"
+        );
+
+        $query->execute([
+            'id_user' => $id_user,
+            'date_debut' => $date_debut,
+            'date_fin' => $date_fin
+        ]);
+
+        return $query->fetchAll();
+    }
 }

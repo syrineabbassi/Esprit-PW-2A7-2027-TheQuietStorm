@@ -45,6 +45,333 @@ switch ($action) {
         $progressions = Progression::findByUser($id_user);
         require __DIR__ . '/../View/FrontOffice/addiction/index.php';
         break;
+            case 'weeklyBloom':
+
+        $debutSemaine = date('Y-m-d', strtotime('monday this week'));
+        $finSemaine = date('Y-m-d', strtotime('sunday this week'));
+
+        $debutPrecedente = date('Y-m-d', strtotime('monday last week'));
+        $finPrecedente = date('Y-m-d', strtotime('sunday last week'));
+
+        $activitesSemaine = Suivi::findByPeriod(
+            $id_user,
+            $debutSemaine,
+            $finSemaine
+        );
+
+        $activitesPrecedentes = Suivi::findByPeriod(
+            $id_user,
+            $debutPrecedente,
+            $finPrecedente
+        );
+
+        $totalSemaine = count($activitesSemaine);
+
+        $totalPrecedente = count($activitesPrecedentes);
+
+        $progressions = Progression::findByUser($id_user);
+
+        require __DIR__ . '/../View/FrontOffice/addiction/weeklyBloom.php';
+
+        break;
+
+    case 'journal':
+
+        require_once __DIR__ . '/../helpers/ActiviteCatalogue.php';
+
+        $progressions = Progression::findByUser($id_user);
+        $suivis = Suivi::findByUser($id_user);
+
+        $progressionChoisie = null;
+        $catalogue = [];
+
+        $activitesRealisees = [];
+        $nombreTerminees = 0;
+        $pourcentage = 0;
+
+        if (!empty($progressions)) {
+
+            $progressionChoisie = $progressions[0];
+
+            $idChoisi = (int) ($_GET['id_progression'] ?? 0);
+
+            foreach ($progressions as $p) {
+
+                if ((int) $p['id_progression'] === $idChoisi) {
+
+                    $progressionChoisie = $p;
+                    break;
+                }
+            }
+
+            $catalogue = ActiviteCatalogue::recommander(
+                $progressionChoisie['objectif_personnel']
+            );
+
+            $suivisObjectif = Suivi::findByProgression(
+                (int) $progressionChoisie['id_progression'],
+                $id_user
+            );
+
+            $activitesRealisees = array_column(
+                $suivisObjectif,
+                'type_activite'
+            );
+
+            foreach ($catalogue[1] as $activite) {
+
+                if (in_array(
+                    $activite['titre'],
+                    $activitesRealisees,
+                    true
+                )) {
+                    $nombreTerminees++;
+                }
+            }
+
+            $pourcentage = round(
+                $nombreTerminees / count($catalogue[1]) * 100
+            );
+        }
+
+        $success = flash('success');
+        $errorMessage = flash('error');
+                $chapitre1Termine = ($nombreTerminees === 3);
+
+        $nombreChapitre2 = 0;
+
+        if ($chapitre1Termine) {
+
+            foreach ($catalogue[2] as $activite) {
+
+                if (in_array(
+                    $activite['titre'],
+                    $activitesRealisees,
+                    true
+                )) {
+                    $nombreChapitre2++;
+                }
+            }
+        }
+
+        $pourcentageChapitre2 = round(
+            $nombreChapitre2 / 3 * 100
+        );
+
+        $parcoursTermine = (
+            $chapitre1Termine && $nombreChapitre2 === 3
+        );
+
+        require __DIR__ . '/../View/FrontOffice/addiction/journal.php';
+
+        break;
+
+    case 'choisirRecompense':
+
+        require_once __DIR__ . '/../helpers/ActiviteCatalogue.php';
+
+        if (!$post) {
+            http_response_code(405);
+            exit('Methode non autorisee.');
+        }
+
+        $id_progression = (int) ($_POST['id_progression'] ?? 0);
+
+        $carte = $_POST['carte'] ?? '';
+
+        $retour = $base . '?action=journal&id_progression='
+                  . $id_progression;
+
+        if (!in_array($carte, ['1', '2', '3'], true)) {
+            terminer('Carte invalide.', '', $retour);
+            break;
+        }
+
+        $progression = Progression::findById(
+            $id_progression,
+            $id_user
+        );
+
+        if (!$progression) {
+            terminer('Progression introuvable.', '', $retour);
+            break;
+        }
+
+        $catalogue = ActiviteCatalogue::recommander(
+            $progression['objectif_personnel']
+        );
+
+        $suivisObjectif = Suivi::findByProgression(
+            $id_progression,
+            $id_user
+        );
+
+        $activitesRealisees = array_column(
+            $suivisObjectif,
+            'type_activite'
+        );
+
+        $toutesActivites = array_merge(
+            $catalogue[1],
+            $catalogue[2]
+        );
+
+        foreach ($toutesActivites as $activite) {
+
+            if (!in_array(
+                $activite['titre'],
+                $activitesRealisees,
+                true
+            )) {
+
+                terminer(
+                    'Terminez toutes les activites avant de choisir une recompense.',
+                    '',
+                    $retour
+                );
+
+                break 2;
+            }
+        }
+
+        $ok = Progression::choisirRecompense(
+            $id_progression,
+            $id_user,
+            (int) $carte
+        );
+
+        terminer(
+            $ok ? '' : 'Impossible de choisir une nouvelle carte.',
+            $ok ? 'Felicitations ! Votre recompense est enregistree.' : '',
+            $retour
+        );
+
+        break;
+
+
+
+            
+    
+
+    case 'terminerActivite':
+
+        require_once __DIR__ . '/../helpers/ActiviteCatalogue.php';
+
+        if (!$post) {
+            http_response_code(405);
+            exit('Methode non autorisee.');
+        }
+
+        $id_progression = (int) ($_POST['id_progression'] ?? 0);
+        $id_activite = $_POST['id_activite'] ?? '';
+
+        $retour = $base . '?action=journal&id_progression=' . $id_progression;
+
+        $progression = Progression::findById(
+            $id_progression,
+            $id_user
+        );
+
+        if (!$progression) {
+            terminer('Progression invalide.', '', $retour);
+            break;
+        }
+
+        $catalogue = ActiviteCatalogue::recommander(
+            $progression['objectif_personnel']
+        );
+
+        
+        $suivisExistants = Suivi::findByProgression(
+            $id_progression,
+            $id_user
+        );
+
+        $activitesRealisees = array_column(
+            $suivisExistants,
+            'type_activite'
+        );
+
+        $chapitre1Termine = true;
+
+        foreach ($catalogue[1] as $activite) {
+
+            if (!in_array(
+                $activite['titre'],
+                $activitesRealisees,
+                true
+            )) {
+                $chapitre1Termine = false;
+                break;
+            }
+        }
+
+        $activitesAutorisees = $catalogue[1];
+
+        if ($chapitre1Termine) {
+
+            $activitesAutorisees = array_merge(
+                $catalogue[1],
+                $catalogue[2]
+            );
+        }
+
+        $activiteChoisie = null;
+
+        foreach ($activitesAutorisees as $activite) {
+
+            if ($activite['id'] === $id_activite) {
+                $activiteChoisie = $activite;
+                break;
+            }
+        }
+
+        if (!$activiteChoisie) {
+
+            terminer(
+                'Activite invalide ou chapitre verrouille.',
+                '',
+                $retour
+            );
+
+            break;
+        }
+
+        if (in_array(
+            $activiteChoisie['titre'],
+            $activitesRealisees,
+            true
+        )) {
+
+            terminer(
+                'Activite deja realisee.',
+                '',
+                $retour
+            );
+
+            break;
+        }
+
+
+
+        $ok = Suivi::create(
+            $id_progression,
+            $id_user,
+            date('Y-m-d'),
+            $activiteChoisie['titre'],
+            $activiteChoisie['description'],
+            ''
+        );
+
+        terminer(
+            $ok ? '' : 'Impossible d enregistrer cette activite.',
+            'Felicitations ! Activite enregistree.',
+            $retour
+        );
+
+        break;
+
+
 
     case 'historique':
         $suivis = Suivi::findByUser($id_user);
