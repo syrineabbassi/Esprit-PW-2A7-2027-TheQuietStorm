@@ -1,0 +1,16 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    color: #222;
+}
+input, select, button {
+    padding: 6px;
+}
+button {
+    cursor: pointer;
+}
+a {
+    color: #174f86;
+}
+.success { color: #18743b; }
+.errors { color: #b42318; }
