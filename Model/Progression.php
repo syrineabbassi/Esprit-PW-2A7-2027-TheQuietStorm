@@ -4,6 +4,7 @@ require_once __DIR__ . '/../config.php';
 
 class Progression
 {
+    // CREATE : Ajouter une progression
     public static function create($id_user, $date_debut, $objectif)
     {
         $db = config::getConnexion();
@@ -21,6 +22,7 @@ class Progression
         ]);
     }
 
+    // READ : Afficher les progressions d'un utilisateur
     public static function findByUser($id_user)
     {
         $db = config::getConnexion();
@@ -38,6 +40,7 @@ class Progression
         return $query->fetchAll();
     }
 
+    // Rechercher une progression
     public static function findById($id, $id_user)
     {
         $db = config::getConnexion();
@@ -56,6 +59,7 @@ class Progression
         return $query->fetch();
     }
 
+    // UPDATE : Modifier une progression
     public static function update(
         $id,
         $id_user,
@@ -81,6 +85,7 @@ class Progression
         ]);
     }
 
+    // DELETE : Supprimer une progression
     public static function delete($id, $id_user)
     {
         $db = config::getConnexion();
@@ -97,5 +102,27 @@ class Progression
         ]);
 
         return $query->rowCount() === 1;
+    }
+
+    // READ : Afficher les progressions dans le Back Office
+    public static function findAllForAdmin()
+    {
+        $db = config::getConnexion();
+
+        $query = $db->query(
+            "SELECT p.id_progression,
+                    p.id_user,
+                    p.date_debut,
+                    COUNT(s.id_suivi) AS nombre_suivis
+             FROM progression p
+             LEFT JOIN suivi s
+             ON p.id_progression = s.id_progression
+             GROUP BY p.id_progression,
+                      p.id_user,
+                      p.date_debut
+             ORDER BY p.date_debut DESC"
+        );
+
+        return $query->fetchAll();
     }
 }

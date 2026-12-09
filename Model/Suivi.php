@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config.php';
 
 class Suivi
 {
-    // Ajouter un suivi
+    // Ajouter un suiviGet-Content .\Model\Progression.php
     public static function create(
         $id_progression,
         $id_user,
@@ -187,5 +187,23 @@ class Suivi
         );
 
         return $query->fetch();
+    }
+        // Afficher les suivis dans le Back Office
+    public static function findAllForAdmin()
+    {
+        $db = config::getConnexion();
+
+        $query = $db->query(
+            "SELECT s.id_suivi,
+                    s.id_progression,
+                    s.date_activite,
+                    p.id_user
+             FROM suivi s
+             INNER JOIN progression p
+             ON s.id_progression = p.id_progression
+             ORDER BY s.date_activite DESC"
+        );
+
+        return $query->fetchAll();
     }
 }
