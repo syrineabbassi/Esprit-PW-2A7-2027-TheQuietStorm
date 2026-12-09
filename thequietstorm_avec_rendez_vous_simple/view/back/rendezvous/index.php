@@ -1,0 +1,29 @@
+<?php
+require_once __DIR__ . '/../../../config.php';
+require_once __DIR__ . '/../../../controller/RendezVousController.php';
+requireAdmin();
+$rc = new RendezVousController();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') $rc->handleAdmin($_POST);
+
+$filters = [
+    'doctor' => trim((string)($_GET['medecin'] ?? '')),
+    'specialite' => trim((string)($_GET['specialite'] ?? '')),
+    'status' => trim((string)($_GET['statut'] ?? '')),
+];
+$rdvs = $rc->adminAppointments($filters['doctor'], $filters['specialite'], $filters['status']);
+$doctors = $rc->medecins();
+$stats = $rc->globalStats();
+$cancelRate = (int)$stats['totals']['total'] > 0 ? round(((int)$stats['totals']['annules'] / (int)$stats['totals']['total']) * 100, 1) : 0;
+function adminRdvDate(string $v): string { return date('d/m/Y à H:i', strtotime($v)); }
+function adminRdvStatus(string $s): string {
+    return ['en_attente' => 'En attente', 'confirme' => 'Confirmé', 'refuse' => 'Refusé', 'reporte' => 'Reporté', 'annule' => 'Annulé'][$s] ?? $s;
+}
+?>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Gestion des rendez-vous - Admin</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="<?= BASE_URL ?>/assets/style.css?v=5"></head><body class="admin">
+<?php include __DIR__ . '/../_nav.php'; ?><div class="container qs-wide"><div class="card"><h2>Gestion globale des rendez-vous</h2><?php showFlash(); ?>
+<div class="grid rdv-stats"><div class="stat"><?= (int)$stats['totals']['total'] ?><small>Total</small></div><div class="stat"><?= (int)$stats['totals']['en_attente'] ?><small>En attente</small></div><div class="stat"><?= (int)$stats['totals']['confirmes'] ?><small>Confirmés</small></div><div class="stat"><?= (int)$stats['totals']['annules'] ?><small>Annulés</small></div><div class="stat"><?= (int)$stats['totals']['refuses'] ?><small>Refusés</small></div><div class="stat"><?= (int)$stats['totals']['reportes'] ?><small>Reportés</small></div><div class="stat"><?= e((string)$cancelRate) ?>%<small>Taux d'annulation</small></div></div>
+<h3>Filtrer les rendez-vous</h3><form method="get" class="row rdv-filters"><div><label>Médecin</label><select name="medecin"><option value="">Tous les médecins</option><?php foreach ($doctors as $d): ?><option value="<?= (int)$d['id_user'] ?>" <?= $filters['doctor'] === (string)$d['id_user'] ? 'selected' : '' ?>>Dr <?= e($d['prenom'] . ' ' . $d['nom']) ?> — <?= e($d['specialite']) ?></option><?php endforeach; ?></select></div><div><label>Spécialité</label><select name="specialite"><option value="">Toutes</option><?php foreach (['Psychiatre', 'Psychologue', 'Addictologue'] as $s): ?><option <?= $filters['specialite'] === $s ? 'selected' : '' ?> value="<?= e($s) ?>"><?= e($s) ?></option><?php endforeach; ?></select></div><div><label>Statut</label><select name="statut"><option value="">Tous</option><?php foreach (['en_attente', 'confirme', 'refuse', 'reporte', 'annule'] as $s): ?><option value="<?= e($s) ?>" <?= $filters['status'] === $s ? 'selected' : '' ?>><?= e(adminRdvStatus($s)) ?></option><?php endforeach; ?></select></div><div class="filter-actions"><button>Filtrer</button> <a class="btn btn-grey" href="<?= BASE_URL ?>/view/back/rendezvous/index.php">Réinitialiser</a></div></form>
+<h3>Tous les rendez-vous (<?= count($rdvs) ?>)</h3><?php if (!$rdvs): ?><p class="muted">Aucun rendez-vous correspondant aux filtres.</p><?php else: ?><div class="table-wrap"><table><thead><tr><th>Date</th><th>Patient</th><th>Médecin</th><th>Spécialité</th><th>Motif</th><th>Statut</th><th>Actions</th></tr></thead><tbody><?php foreach ($rdvs as $r): ?><tr><td><?= e(adminRdvDate($r['date_heure'])) ?></td><td><?= e($r['patient_prenom'] . ' ' . $r['patient_nom']) ?></td><td><?= !empty($r['medecin_nom']) ? 'Dr ' . e($r['medecin_prenom'] . ' ' . $r['medecin_nom']) : '<strong>Non affecté</strong>' ?></td><td><?= e($r['specialite']) ?></td><td><?= e($r['motif']) ?></td><td><span class="rdv-status s-<?= e($r['statut']) ?>"><?= e(adminRdvStatus($r['statut'])) ?></span></td><td><form method="post" class="admin-assign"><?= csrfField() ?><input type="hidden" name="id_rdv" value="<?= (int)$r['id_rdv'] ?>"><input type="hidden" name="action" value="affecter"><select name="id_medecin" aria-label="Affecter un médecin" <?= !$doctors ? 'disabled' : '' ?>><?php foreach (array_filter($doctors, fn($doctor) => mb_strtolower((string)$doctor['specialite']) === mb_strtolower((string)$r['specialite'])) as $d): ?><option value="<?= (int)$d['id_user'] ?>" <?= (int)($r['id_medecin'] ?? 0) === (int)$d['id_user'] ? 'selected' : '' ?>><?= e($d['prenom'] . ' ' . $d['nom']) ?></option><?php endforeach; ?></select><button class="btn-sm" <?= !$doctors ? 'disabled' : '' ?>>Affecter</button></form><?php if (!in_array($r['statut'], ['annule', 'refuse'], true)): ?><form method="post" data-confirm="Annuler ce rendez-vous ?" class="inline"><?= csrfField() ?><input type="hidden" name="id_rdv" value="<?= (int)$r['id_rdv'] ?>"><button class="btn-red btn-sm" name="action" value="annuler">Annuler</button></form><?php endif; ?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
+<hr><h3>Statistiques par médecin</h3><div class="table-wrap"><table><thead><tr><th>Médecin</th><th>Spécialité</th><th>Total RDV</th><th>Confirmés</th></tr></thead><tbody><?php foreach ($stats['doctors'] as $d): ?><tr><td>Dr <?= e($d['prenom'] . ' ' . $d['nom']) ?></td><td><?= e($d['specialite'] ?? '—') ?></td><td><?= (int)$d['total'] ?></td><td><?= (int)$d['confirmes'] ?></td></tr><?php endforeach; ?></tbody></table></div>
+<h3>Répartition par spécialité</h3><div class="grid"><?php foreach ($stats['specialties'] as $s): ?><div class="stat"><?= (int)$s['total'] ?><small><?= e($s['specialite']) ?></small></div><?php endforeach; ?></div>
+</div></div></body></html>
