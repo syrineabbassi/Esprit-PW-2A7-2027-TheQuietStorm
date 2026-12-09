@@ -20,7 +20,7 @@ Astuce : ouvrir 2 navigateurs (ou une fenêtre privée) pour jouer deux comptes 
 « Je soutiens » · signaler un contenu · auteur affiché par **pseudo** (médecin : « Dr Nom » + badge « Professionnel vérifié ») · bandeau d'urgence.
 **Back (admin)** — onglets *Publications*, *Réponses*, *Signalements*, *Statistiques* · masquer / rétablir / supprimer · signalements regroupés par contenu (accepter = masquer, rejeter = rétablir).
 
-**Règles** : masquage plutôt que suppression (visible de l'auteur et de l'admin seulement) · masquage automatique à 3 signalements en attente ·
+**Règles** : mots interdits remplacés par des étoiles, autant que de lettres (liste `motsInterdits()` dans `helpers/forum_validation.php`) · masquage plutôt que suppression (visible de l'auteur et de l'admin seulement) · masquage automatique à 3 signalements en attente ·
 compte supprimé → ses messages restent, signés « Utilisateur supprimé » · anti-spam (5 publications / 10 réponses / 10 signalements par 10 minutes) ·
 limites : titre 5–120, message 10–5000, réponse 2–2000 (constantes en tête de `helpers/forum_validation.php`).
 

@@ -50,7 +50,7 @@ if (str_starts_with($action, 'admin')) {
         if ($cible === 'reply') {
             $postId = (int)($_POST['id_post'] ?? 0);
             $post = $forum->findPost($postId);
-            $contenu = forumClean((string)($_POST['contenu'] ?? ''));
+            $contenu = cacherMotsInterdits(forumClean((string)($_POST['contenu'] ?? '')));
             $err = validateReply($contenu);
             if (!$post || $post['statut'] !== 'visible' || $err) {
                 flashErrors($err ?: ['Publication invalide ou masquée.']);
@@ -81,7 +81,7 @@ if (str_starts_with($action, 'admin')) {
             $forum->adminUpdatePost($id, $d);
         }
         else {
-            $contenu = forumClean((string)($_POST['contenu'] ?? ''));
+            $contenu = cacherMotsInterdits(forumClean((string)($_POST['contenu'] ?? '')));
             $err = validateReply($contenu);
             if ($err) {
                 flashErrors($err);
@@ -167,7 +167,7 @@ if ($action === 'reply') {
         flash('error', 'Publication introuvable ou indisponible.');
         redirect(FORUM_HOME);
     }
-    $c = forumClean((string)($_POST['contenu'] ?? ''));
+    $c = cacherMotsInterdits(forumClean((string)($_POST['contenu'] ?? '')));
     $err = validateReply($c);
     if (!$err && $forum->countRecent('reply', $uid) >= FORUM_RATE_REPLIES) $err[] = 'Vous répondez très vite : patientez quelques minutes.';
     if ($err) {
@@ -190,7 +190,7 @@ if ($action === 'updateReply') {
         flash('error', 'Cette réponse est masquée par la modération : elle ne peut plus être modifiée.');
         redirect(forumPostUrl((int)$r['id_post']));
     }
-    $c = forumClean((string)($_POST['contenu'] ?? ''));
+    $c = cacherMotsInterdits(forumClean((string)($_POST['contenu'] ?? '')));
     $err = validateReply($c);
     if ($err) {
         $_SESSION['forum_old_edit'] = ['id' => $rid, 'contenu' => $c];
