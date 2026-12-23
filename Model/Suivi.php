@@ -189,6 +189,147 @@ class Suivi
         return $query->fetch();
     }
         // Afficher les suivis dans le Back Office
+    public static function statistiquesDetaillees($filtre = 'tous')
+    {
+        require_once __DIR__ . '/../helpers/ActiviteCatalogue.php';
+
+        $db = config::getConnexion();
+
+        $libelles = [
+            'numerique_v1' => 'Bien-être numérique',
+            'sport_v1' => 'Activité physique',
+            'stress_v1' => 'Gestion du stress',
+            'sommeil_v1' => 'Sommeil',
+            'general_v1' => 'Bien-être général',
+            'ancien' => 'Anciens parcours'
+        ];
+
+        if ($filtre !== 'tous' && !isset($libelles[$filtre])) {
+            $filtre = 'tous';
+        }
+
+        $repartition = array_fill_keys(array_keys($libelles), 0);
+
+        $query = $db->query(
+            "SELECT p.id_progression,
+                    p.id_user,
+                    p.objectif_personnel,
+                    p.profil_parcours,
+                    p.carte_recompense,
+                    s.id_suivi,
+                    s.type_activite
+             FROM progression p
+             LEFT JOIN suivi s
+             ON p.id_progression = s.id_progression"
+        );
+
+        $parcours = [];
+
+        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $ligne) {
+
+            $id = (int) $ligne['id_progression'];
+
+            if (!isset($parcours[$id])) {
+                $parcours[$id] = [
+                    'utilisateur' => (int) $ligne['id_user'],
+                    'objectif' => $ligne['objectif_personnel'],
+                    'profil' => $ligne['profil_parcours'],
+                    'recompense' => (int) $ligne['carte_recompense'],
+                    'activites' => []
+                ];
+            }
+
+            if ($ligne['id_suivi'] !== null) {
+                $parcours[$id]['activites'][] = $ligne['type_activite'];
+            }
+        }
+
+        $stats = [
+            'total_parcours' => 0,
+            'total_suivis' => 0,
+            'total_utilisateurs' => 0,
+            'total_progressions' => 0,
+            'termines' => 0,
+            'en_cours' => 0,
+            'non_commences' => 0,
+            'recompenses' => 0
+        ];
+
+        $participants = [];
+
+        foreach ($parcours as $p) {
+
+            $profil = $p['profil'];
+
+            $categorie = isset($libelles[$profil])
+                ? $profil
+                : 'ancien';
+
+            $repartition[$categorie]++;
+
+            if ($filtre !== 'tous' && $categorie !== $filtre) {
+                continue;
+            }
+
+            $stats['total_parcours']++;
+            $stats['total_suivis'] += count($p['activites']);
+
+            if (!empty($p['activites'])) {
+                $participants[$p['utilisateur']] = true;
+                $stats['total_progressions']++;
+            }
+
+            $catalogue = ActiviteCatalogue::recommander(
+                $p['objectif'],
+                $p['profil']
+            );
+
+            $attendues = array_merge(
+                $catalogue[1],
+                $catalogue[2]
+            );
+
+            $nombreValidees = 0;
+
+            foreach ($attendues as $activite) {
+                if (in_array(
+                    $activite['titre'],
+                    $p['activites'],
+                    true
+                )) {
+                    $nombreValidees++;
+                }
+            }
+
+            if ($nombreValidees === count($attendues)) {
+                $stats['termines']++;
+            } elseif ($nombreValidees > 0) {
+                $stats['en_cours']++;
+            } else {
+                $stats['non_commences']++;
+            }
+
+            if (in_array($p['recompense'], [1, 2, 3], true)) {
+                $stats['recompenses']++;
+            }
+        }
+
+        $stats['total_utilisateurs'] = count($participants);
+
+        $stats['taux_completion'] = $stats['total_parcours'] > 0
+            ? round(
+                $stats['termines'] * 100 / $stats['total_parcours'],
+                1
+            )
+            : 0;
+
+        $stats['repartition'] = $repartition;
+        $stats['libelles_profils'] = $libelles;
+        $stats['filtre'] = $filtre;
+
+        return $stats;
+    }
+
     public static function findAllForAdmin()
     {
         $db = config::getConnexion();

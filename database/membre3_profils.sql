@@ -1,0 +1,2 @@
+ALTER TABLE progression
+ADD COLUMN IF NOT EXISTS profil_parcours VARCHAR(30) DEFAULT NULL;

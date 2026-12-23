@@ -1,4 +1,12 @@
 <?php
+$csvBufferLevel = null;
+
+if (($_GET['action'] ?? '') === 'statistiques'
+    && ($_GET['format'] ?? '') === 'csv') {
+    $csvBufferLevel = ob_get_level();
+    ob_start();
+}
+
 require_once __DIR__ . '/../membre3_bootstrap.php';
 require_once __DIR__ . '/../Model/Suivi.php';
 require_once __DIR__ . '/../Model/Progression.php';
@@ -45,14 +53,54 @@ switch ($action) {
         $progressions = Progression::findByUser($id_user);
         require __DIR__ . '/../View/FrontOffice/addiction/index.php';
         break;
-            case 'weeklyBloom':
 
-        $debutSemaine = date('Y-m-d', strtotime('monday this week'));
-        $finSemaine = date('Y-m-d', strtotime('sunday this week'));
+    case 'weeklyBloom':
 
-        $debutPrecedente = date('Y-m-d', strtotime('monday last week'));
-        $finPrecedente = date('Y-m-d', strtotime('sunday last week'));
+        // 1. Détermination de la semaine sélectionnée
+        $semaineActuelle = (new DateTimeImmutable('today'))
+            ->modify('monday this week');
 
+        $semaine = $semaineActuelle;
+
+        $dateDemandee = $_GET['semaine'] ?? '';
+
+        if (
+            is_string($dateDemandee) &&
+            preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateDemandee)
+        ) {
+            $dateChoisie = DateTimeImmutable::createFromFormat(
+                '!Y-m-d',
+                $dateDemandee
+            );
+
+            if (
+                $dateChoisie &&
+                $dateChoisie->format('Y-m-d') === $dateDemandee
+            ) {
+                $lundi = $dateChoisie->modify('monday this week');
+
+                if ($lundi <= $semaineActuelle) {
+                    $semaine = $lundi;
+                }
+            }
+        }
+
+        $debutSemaine = $semaine->format('Y-m-d');
+
+        $finSemaine = $semaine
+            ->modify('+6 days')->format('Y-m-d');
+
+        $debutPrecedente = $semaine
+            ->modify('-7 days')->format('Y-m-d');
+
+        $finPrecedente = $semaine
+            ->modify('-1 day')->format('Y-m-d');
+
+        $semaineSuivante = $semaine < $semaineActuelle
+            ? $semaine->modify('+7 days')->format('Y-m-d')
+            : null;
+
+        // 2. Récupération des données personnelles
         $activitesSemaine = Suivi::findByPeriod(
             $id_user,
             $debutSemaine,
@@ -65,15 +113,131 @@ switch ($action) {
             $finPrecedente
         );
 
-        $totalSemaine = count($activitesSemaine);
-
-        $totalPrecedente = count($activitesPrecedentes);
-
         $progressions = Progression::findByUser($id_user);
 
-        require __DIR__ . '/../View/FrontOffice/addiction/weeklyBloom.php';
+        $totalSemaine = count($activitesSemaine);
+        $totalPrecedente = count($activitesPrecedentes);
+
+        // 3. Calcul des activités par jour
+        $activitesParJour = [];
+
+        for ($i = 0; $i < 7; $i++) {
+            $date = $semaine
+                ->modify("+$i days")->format('Y-m-d');
+
+            $activitesParJour[$date] = 0;
+        }
+
+        $typesActivites = [];
+        $objectifsActifs = [];
+
+        foreach ($activitesSemaine as $activite) {
+
+            $date = $activite['date_activite'];
+            $type = $activite['type_activite'];
+
+            if (isset($activitesParJour[$date])) {
+                $activitesParJour[$date]++;
+            }
+
+            $typesActivites[$type] =
+                ($typesActivites[$type] ?? 0) + 1;
+
+            $objectifsActifs[
+                (int) $activite['id_progression']
+            ] = true;
+        }
+
+        arsort($typesActivites);
+
+        $nombreObjectifsActifs = count($objectifsActifs);
+
+        $joursActifs = count(array_filter(
+            $activitesParJour,
+            function ($nombre) {
+                return $nombre > 0;
+            }
+        ));
+
+        // 4. Comparaison avec la semaine précédente
+        $variation = $totalSemaine - $totalPrecedente;
+
+        $pourcentageEvolution = $totalPrecedente > 0
+            ? round($variation / $totalPrecedente * 100)
+            : null;
+
+        // 5. Récompenses obtenues pendant la semaine
+        $recompensesSemaine = [];
+
+        foreach ($progressions as $p) {
+
+            $dateRecompense = substr(
+                $p['date_recompense'] ?? '',
+                0,
+                10
+            );
+
+            if (
+                !empty($p['carte_recompense']) &&
+                $dateRecompense >= $debutSemaine &&
+                $dateRecompense <= $finSemaine
+            ) {
+                $recompensesSemaine[] = $p;
+            }
+        }
+
+        // 6. Génération du bilan personnalisé
+        if ($totalSemaine === 0) {
+
+            $bilan = "Aucune activité enregistrée cette semaine. "
+                   . "Vous pouvez reprendre votre parcours à votre rythme.";
+
+        } elseif ($variation > 0) {
+
+            $bilan = "Vous avez enregistré $variation activité(s) "
+                   . "de plus que la semaine précédente. "
+                   . "Valorisez chacun de vos efforts.";
+
+        } elseif ($variation < 0) {
+
+            $bilan = "Votre rythme a changé cette semaine. "
+                   . "Chaque activité compte, même à un rythme différent.";
+
+        } else {
+
+            $bilan = "Vous avez enregistré autant d'activités "
+                   . "que la semaine précédente. "
+                   . "Continuez à votre rythme.";
+        }
+
+        // 7. Recommandation personnalisée
+        if (empty($progressions)) {
+
+            $recommandation = "Commencez par définir un objectif personnel.";
+
+        } elseif ($totalSemaine === 0) {
+
+            $recommandation = "Choisissez une activité qui vous fait plaisir "
+                            . "dans votre journal interactif.";
+
+        } elseif ($joursActifs === 1) {
+
+            $recommandation = "Essayez de répartir vos activités "
+                            . "sur plusieurs jours selon vos disponibilités.";
+
+        } else {
+
+            $recommandation = "Continuez à explorer différentes activités "
+                            . "et choisissez celles qui vous conviennent.";
+        }
+
+        require __DIR__ .
+            '/../View/FrontOffice/addiction/weeklyBloom.php';
 
         break;
+
+
+
 
     case 'journal':
 
@@ -105,7 +269,7 @@ switch ($action) {
             }
 
             $catalogue = ActiviteCatalogue::recommander(
-                $progressionChoisie['objectif_personnel']
+                $progressionChoisie['objectif_personnel'], $progressionChoisie['profil_parcours'] ?? null
             );
 
             $suivisObjectif = Suivi::findByProgression(
@@ -198,7 +362,7 @@ switch ($action) {
         }
 
         $catalogue = ActiviteCatalogue::recommander(
-            $progression['objectif_personnel']
+            $progression['objectif_personnel'], $progression['profil_parcours'] ?? null
         );
 
         $suivisObjectif = Suivi::findByProgression(
@@ -250,8 +414,8 @@ switch ($action) {
 
 
 
-            
-    
+
+
 
     case 'terminerActivite':
 
@@ -278,10 +442,10 @@ switch ($action) {
         }
 
         $catalogue = ActiviteCatalogue::recommander(
-            $progression['objectif_personnel']
+            $progression['objectif_personnel'], $progression['profil_parcours'] ?? null
         );
 
-        
+
         $suivisExistants = Suivi::findByProgression(
             $id_progression,
             $id_user
@@ -520,8 +684,52 @@ switch ($action) {
 
     case 'statistiques':
 
-        $stats = Suivi::statistiques();
+        requireAdmin();
+
+        $filtre = $_GET['profil'] ?? 'tous';
+
+        if (!is_string($filtre)) {
+            $filtre = 'tous';
+        }
+
+        $stats = Suivi::statistiquesDetaillees($filtre);
+
+        if (($_GET['format'] ?? '') === 'csv') {
+
+            if ($csvBufferLevel !== null) {
+                while (ob_get_level() > $csvBufferLevel) {
+                    if (!ob_end_clean()) {
+                        break;
+                    }
+                }
+            }
+
+            header('Content-Type: text/csv; charset=UTF-8');
+            header('Content-Disposition: attachment; filename="invisible-cycle-statistiques.csv"');
+            header('Cache-Control: no-store');
+
+            $sortie = fopen('php://output', 'w');
+
+            fwrite($sortie, "\xEF\xBB\xBF");
+
+            fputcsv($sortie, ['Indicateur', 'Valeur'], ';', '"', '');
+
+            fputcsv($sortie, ['Profil', $stats['libelles_profils'][$stats['filtre']] ?? 'Tous'], ';', '"', '');
+            fputcsv($sortie, ['Parcours', $stats['total_parcours']], ';', '"', '');
+            fputcsv($sortie, ['Suivis', $stats['total_suivis']], ';', '"', '');
+            fputcsv($sortie, ['Participants', $stats['total_utilisateurs']], ';', '"', '');
+            fputcsv($sortie, ['Parcours termines', $stats['termines']], ';', '"', '');
+            fputcsv($sortie, ['Parcours en cours', $stats['en_cours']], ';', '"', '');
+            fputcsv($sortie, ['Parcours non commences', $stats['non_commences']], ';', '"', '');
+            fputcsv($sortie, ['Recompenses', $stats['recompenses']], ';', '"', '');
+            fputcsv($sortie, ['Taux de completion (%)', $stats['taux_completion']], ';', '"', '');
+
+            fclose($sortie);
+            exit;
+        }
+
         require __DIR__ . '/../View/BackOffice/addiction/statistiques.php';
+
         break;
 
     default:

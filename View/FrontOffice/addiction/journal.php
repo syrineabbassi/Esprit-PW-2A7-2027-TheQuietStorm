@@ -102,6 +102,7 @@ if (!isset($base, $progressions, $suivis)) {
     font:inherit;
 }
 </style>
+<link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/wellness-passport.css?v=1">
 </head>
 
 <body>
@@ -279,12 +280,17 @@ $pct = $chapitre === 1 ? $pourcentage : $pourcentageChapitre2;
 
 <?php
 $icones = [
-    'pause'=>'📵',
-    'lecture'=>'📖',
-    'marche'=>'🌿',
-    'ecriture'=>'✍️',
-    'peinture'=>'🎨',
-    'relaxation'=>'🪷'
+    'pause' => '📵',
+    'lecture' => '📖',
+    'marche' => '🌿',
+    'ecriture' => '✍️',
+    'peinture' => '🎨',
+    'relaxation' => '🪷',
+    'mobilite' => '🧘',
+    'plan_mouvement' => '📅',
+    'etirements' => '🤸',
+    'recuperation' => '🍃',
+    'routine' => '🌙'
 ];
 
 $recompenses = [
@@ -305,104 +311,136 @@ $nombreTampons = count(array_filter(
 ));
 ?>
 
-<section id="passeport">
+<section id="passeport" class="passport-modern">
 
-<h2>My Wellness Passport</h2>
+    <header class="passport-cover">
+        <span class="passport-emblem">✦</span>
+        <h2>My Wellness Passport</h2>
+        <p>Mon carnet d'accomplissements et de récompenses</p>
+    </header>
 
-<p style="text-align:center;color:#C4A56B">
-    Mon carnet d'accomplissements et de récompenses
-</p>
+    <div class="passport-paper">
 
-<div class="wp-paper">
+        <div class="passport-progress-heading">
+            <h3>Mes accomplissements</h3>
+            <strong><?= (int) $nombreTampons ?>/<?= count($tampons) ?></strong>
+        </div>
 
-<h3>Mes accomplissements — <?= $nombreTampons ?>/6</h3>
+        <div class="passport-progress">
+            <div style="width:<?= (int) round($nombreTampons / max(1, count($tampons)) * 100) ?>%"></div>
+        </div>
 
-<div class="wp-grid">
+        <p>Chaque activité réalisée ajoute un tampon à votre passeport.</p>
 
-<?php foreach ($tampons as $a): ?>
+        <div class="passport-stamps">
 
-<?php $acquis = in_array($a['titre'],$activitesRealisees,true); ?>
+            <?php foreach ($tampons as $a): ?>
 
-<div class="wp-stamp" style="opacity:<?= $acquis ? '1' : '0.55' ?>">
+                <?php $acquis = in_array($a['titre'], $activitesRealisees, true); ?>
 
-    <div class="wp-circle">
+                <article class="passport-stamp <?= $acquis ? 'is-earned' : 'is-locked' ?>">
 
-        <span style="font-size:30px">
-            <?= $acquis ? e($icones[$a['id']]) : '🔒' ?>
-        </span>
+                    <div class="passport-seal">
 
-        <small><?= $acquis ? 'ACQUIS' : 'À FAIRE' ?></small>
+                        <span class="passport-symbol">
+                            <?= $acquis ? e($icones[$a['id']] ?? '✦') : '🔒' ?>
+                        </span>
+
+                        <small><?= $acquis ? 'ACQUIS' : 'À FAIRE' ?></small>
+
+                    </div>
+
+                    <strong><?= e($a['titre']) ?></strong>
+
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="passport-divider"></div>
+
+        <h3>Ma récompense personnelle</h3>
+
+        <?php if (isset($recompenses[$carte])): ?>
+
+            <?php $r = $recompenses[$carte]; ?>
+
+            <article class="passport-reveal">
+
+                <div class="passport-reward-icon">
+                    <?= e($r[0]) ?>
+                </div>
+
+                <div class="passport-reward-content">
+
+                    <small>Récompense enregistrée</small>
+
+                    <h3><?= e($r[1]) ?></h3>
+
+                    <p><?= e($r[2]) ?></p>
+
+                    <?php if (!empty($progressionChoisie['date_recompense'])): ?>
+                        <p>
+                            Obtenue le
+                            <?= date('d/m/Y', strtotime($progressionChoisie['date_recompense'])) ?>
+                        </p>
+                    <?php endif; ?>
+
+                    <small>Votre choix est définitif pour cet objectif.</small>
+
+                </div>
+
+            </article>
+
+        <?php elseif (!$parcoursTermine): ?>
+
+            <div class="passport-locked-reward">
+                <span>🔒</span>
+                <h3>Votre récompense vous attend</h3>
+                <p>Terminez les six activités pour découvrir vos cartes mystères.</p>
+            </div>
+
+        <?php else: ?>
+
+            <p>Choisissez une seule carte mystère. Votre choix est définitif.</p>
+
+            <div class="passport-cards">
+
+                <?php for ($i = 1; $i <= 3; $i++): ?>
+
+                    <form method="POST" action="<?= e($base) ?>?action=choisirRecompense">
+
+                        <?= csrfField() ?>
+
+                        <input type="hidden" name="id_progression"
+                               value="<?= (int) $progressionChoisie['id_progression'] ?>">
+
+                        <input type="hidden" name="carte" value="<?= $i ?>">
+
+                        <button type="submit" class="passport-card">
+
+                            <span class="passport-card-decoration">✦</span>
+
+                            <span class="passport-card-symbol">?</span>
+
+                            <strong>Carte mystère <?= $i ?></strong>
+
+                            <span>Découvrir ma récompense</span>
+
+                            <span class="passport-card-decoration">✦</span>
+
+                        </button>
+
+                    </form>
+
+                <?php endfor; ?>
+
+            </div>
+
+        <?php endif; ?>
 
     </div>
-
-    <strong><?= e($a['titre']) ?></strong>
-
-</div>
-
-<?php endforeach; ?>
-
-</div>
-
-<hr style="border:0;border-top:1px solid #C4A56B;margin:20px 0">
-
-<h3>Ma récompense personnelle</h3>
-
-<?php if (isset($recompenses[$carte])): ?>
-
-<?php $r = $recompenses[$carte]; ?>
-
-<div class="wp-reward">
-
-    <span style="font-size:55px"><?= e($r[0]) ?></span>
-
-    <div>
-        <small style="color:#C4A56B">✓ Récompense enregistrée</small>
-        <h3><?= e($r[1]) ?></h3>
-        <p><?= e($r[2]) ?></p>
-        <p>Obtenue le <?= e($progressionChoisie['date_recompense'] ?? '') ?></p>
-        <small>Votre choix est définitif pour cet objectif.</small>
-    </div>
-
-</div>
-
-<?php elseif (!$parcoursTermine): ?>
-
-    <p>🔒 Terminez les six activités pour débloquer votre récompense.</p>
-
-<?php else: ?>
-
-<p>Choisissez une seule carte mystère. Votre choix est définitif.</p>
-
-<div class="wp-grid">
-
-<?php for ($i=1;$i<=3;$i++): ?>
-
-<form method="POST" action="<?= e($base) ?>?action=choisirRecompense">
-
-    <?= csrfField() ?>
-
-    <input type="hidden" name="id_progression"
-           value="<?= (int)$progressionChoisie['id_progression'] ?>">
-
-    <input type="hidden" name="carte" value="<?= $i ?>">
-
-    <button type="submit" class="wp-choice">
-
-        <span style="display:block;font-size:50px;color:#C4A56B">?</span>
-
-        Carte <?= $i ?> — Découvrir
-
-    </button>
-
-</form>
-
-<?php endfor; ?>
-
-</div>
-
-<?php endif; ?>
-
-</div>
 
 </section>
 

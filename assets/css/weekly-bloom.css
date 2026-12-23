@@ -1,0 +1,503 @@
+﻿.bloom-page {
+    background: #14291e;
+    color: #350b1b;
+}
+
+.bloom-magazine {
+    max-width: 1280px;
+    margin: 35px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.bloom-magazine h1,
+.bloom-magazine h2,
+.bloom-magazine h3 {
+    font-family: Georgia, serif;
+}
+
+.bloom-cover {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f1ead2;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.bloom-cover-text {
+    padding: 50px;
+    align-self: center;
+}
+
+.bloom-eyebrow {
+    color: #3b522b;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.bloom-cover h1 {
+    font-size: clamp(46px, 6vw, 80px);
+    line-height: 1.05;
+    margin: 25px 0;
+    color: #350b1b;
+}
+
+.bloom-intro {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.bloom-date {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #c5ae76;
+}
+
+.bloom-cover img {
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.bloom-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.bloom-toolbar a,
+.bloom-toolbar button,
+.bloom-button {
+    background: #350b1b;
+    color: #f1ead2;
+    border: 1px solid #c5ae76;
+    border-radius: 7px;
+    padding: 12px 18px;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+.bloom-toolbar button {
+    margin-left: auto;
+}
+
+.bloom-toolbar a:hover,
+.bloom-toolbar button:hover,
+.bloom-button:hover {
+    background: #3b522b;
+}
+
+.bloom-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.bloom-stats article {
+    padding: 25px;
+    background: #f1ead2;
+    border-radius: 12px;
+    border-top: 4px solid #c5ae76;
+}
+
+.bloom-stats strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 46px;
+    margin: 16px 0;
+    color: #350b1b;
+}
+
+.bloom-stats small {
+    color: #526143;
+    line-height: 1.5;
+}
+
+.bloom-panel {
+    background: #f1ead2;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.bloom-panel h2 {
+    color: #350b1b;
+    font-size: 29px;
+    margin: 0 0 18px;
+}
+
+.bloom-panel p {
+    line-height: 1.7;
+}
+
+.bloom-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 16px;
+    padding: 25px 0;
+}
+
+.bloom-chart-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.bloom-track {
+    width: 75%;
+    height: 210px;
+    background: #e1dfcd;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.bloom-bar {
+    width: 100%;
+    background: linear-gradient(to top, #243c25, #77945a);
+    border-radius: 8px 8px 0 0;
+    transform-origin: bottom;
+    animation: bloom-grow 0.8s ease-out;
+}
+
+@keyframes bloom-grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+.bloom-comparison {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px 0;
+    border-top: 1px solid #c5ae76;
+}
+
+.bloom-comparison div {
+    padding: 12px;
+    text-align: center;
+}
+
+.bloom-comparison strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 10px;
+    color: #3b522b;
+}
+
+.bloom-note {
+    font-size: 13px;
+    color: #526143;
+}
+
+.bloom-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.bloom-editorial-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+.bloom-activity {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #d5caa8;
+}
+
+.bloom-insight {
+    background: #23402c;
+    color: #f1ead2;
+    border: 1px solid #c5ae76;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bloom-insight h2 {
+    color: #e1c88e;
+}
+
+.bloom-insight p {
+    font-size: 18px;
+}
+
+.bloom-insight hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #b6a171;
+    margin: 25px 0;
+}
+
+.bloom-button {
+    align-self: flex-start;
+    margin-top: 20px;
+}
+
+.bloom-reward {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: #350b1b;
+    color: #f1ead2;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.bloom-star {
+    font-size: 60px;
+    color: #e1c88e;
+}
+
+.bloom-reward h3 {
+    color: #e1c88e;
+    margin: 0 0 10px;
+}
+
+.bloom-reward p {
+    overflow-wrap: anywhere;
+}
+
+.bloom-quote {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    text-align: center;
+    color: #f1ead2;
+    padding: 30px;
+    border-top: 1px solid #c5ae76;
+}
+
+@media (max-width: 800px) {
+    .bloom-cover,
+    .bloom-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .bloom-cover-text,
+    .bloom-panel {
+        padding: 22px;
+    }
+
+    .bloom-cover img {
+        height: 280px;
+    }
+
+    .bloom-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bloom-chart {
+        gap: 5px;
+    }
+
+    .bloom-toolbar button {
+        margin-left: 0;
+    }
+
+    .bloom-comparison {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bloom-bar {
+        animation: none;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    body.bloom-page {
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .navbar,
+    .bloom-toolbar,
+    .bloom-button,
+    footer {
+        display: none !important;
+    }
+
+    .bloom-magazine {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .bloom-cover,
+    .bloom-panel,
+    .bloom-stats,
+    .bloom-reward {
+        break-inside: avoid;
+    }
+
+    .bloom-cover {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bloom-cover h1 {
+        font-size: 40px;
+    }
+
+    .bloom-cover-text {
+        padding: 20px;
+    }
+
+    .bloom-cover img {
+        height: 240px;
+    }
+
+    .bloom-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bloom-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .bloom-quote {
+        color: #350b1b;
+    }
+
+    .bloom-bar {
+        animation: none;
+    }
+}
+
+/* Mise en page compacte du magazine PDF */
+
+@media print {
+
+    .bloom-magazine {
+        font-size: 10pt;
+    }
+
+    .bloom-cover {
+        grid-template-columns: 1fr 1fr;
+        min-height: 0;
+    }
+
+    .bloom-cover-text {
+        padding: 16px;
+    }
+
+    .bloom-cover h1 {
+        font-size: 30pt;
+        margin: 10px 0;
+    }
+
+    .bloom-cover img {
+        height: 200px;
+        max-height: 200px;
+        min-height: 0;
+    }
+
+    .bloom-intro {
+        font-size: 12pt;
+    }
+
+    .bloom-date {
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    .bloom-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin: 12px 0;
+    }
+
+    .bloom-stats article {
+        padding: 10px;
+    }
+
+    .bloom-stats strong {
+        font-size: 24pt;
+        margin: 8px 0;
+    }
+
+    .bloom-panel {
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+    .bloom-panel h2 {
+        font-size: 18pt;
+        margin-bottom: 10px;
+    }
+
+    .bloom-chart {
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .bloom-track {
+        height: 110px;
+    }
+
+    .bloom-comparison {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 8px 0;
+    }
+
+    .bloom-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        break-before: page;
+        break-inside: auto;
+    }
+
+    .bloom-columns .bloom-panel {
+        break-inside: auto;
+    }
+
+    .bloom-editorial-image {
+        height: 125px;
+    }
+
+    .bloom-insight p {
+        font-size: 11pt;
+    }
+
+    .bloom-activity {
+        padding: 8px 0;
+        break-inside: avoid;
+    }
+
+    .bloom-reward {
+        padding: 15px;
+    }
+
+    .bloom-quote {
+        font-size: 15pt;
+        padding: 15px;
+    }
+}

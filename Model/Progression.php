@@ -7,18 +7,23 @@ class Progression
     // CREATE : Ajouter une progression
     public static function create($id_user, $date_debut, $objectif)
     {
+        require_once __DIR__ . '/../helpers/ActiviteCatalogue.php';
+
+        $profil = ActiviteCatalogue::identifierProfil($objectif);
+
         $db = config::getConnexion();
 
         $query = $db->prepare(
             "INSERT INTO progression
-            (id_user, date_debut, objectif_personnel)
-            VALUES (:id_user, :date_debut, :objectif)"
+            (id_user, date_debut, objectif_personnel, profil_parcours)
+            VALUES (:id_user, :date_debut, :objectif, :profil)"
         );
 
         return $query->execute([
             'id_user' => $id_user,
             'date_debut' => $date_debut,
-            'objectif' => $objectif
+            'objectif' => $objectif,
+            'profil' => $profil
         ]);
     }
 
