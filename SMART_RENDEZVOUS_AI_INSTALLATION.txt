@@ -1,0 +1,33 @@
+SMART RENDEZVOUS — VERSION GRATUITE LOCALE
+
+Cette version ne contacte plus OpenAI et ne nécessite aucune clé API, aucun abonnement et aucun crédit. La compréhension des demandes est assurée par des règles PHP locales.
+
+FONCTIONNEMENT
+- Le patient décrit sa demande en français ou en anglais avec des formulations courantes.
+- Le système extrait la spécialité (Psychiatre, Psychologue ou Addictologue), la date, l’heure et le motif.
+- Si une information manque, il pose une question et conserve les réponses précédentes pendant la conversation.
+- PHP recherche les médecins actifs dans la base MySQL et vérifie les rendez-vous existants.
+- Une proposition est affichée. Aucun rendez-vous n’est créé avant le clic sur « Confirmer ce rendez-vous ».
+
+INSTALLATION
+1. Faites une copie de sauvegarde de votre dossier actuel.
+2. Remplacez les fichiers du projet par ceux de cette archive (ou copiez les fichiers en conservant votre configuration locale).
+3. Vérifiez que la base de données TheQuietStorm est importée et que config.php contient vos paramètres MySQL habituels.
+4. Redémarrez Apache depuis XAMPP.
+5. Connectez-vous avec un compte patient et ouvrez la page Rendez-vous.
+6. Testez par exemple : « Je voudrais voir un psychologue demain pour parler de mon anxiété ». Vous pouvez aussi répondre séparément aux questions de précision.
+
+LIMITES À CONNAÎTRE
+- Ce moteur est un assistant à règles, pas un grand modèle conversationnel : il reconnaît les formulations et dates courantes, mais ne comprend pas toutes les phrases possibles.
+- Les dates prises en charge comprennent aujourd’hui, demain, après-demain, les jours de la semaine et les dates explicites JJ/MM/AAAA ou AAAA-MM-JJ. « La semaine prochaine » seule nécessite de préciser un jour ou une date.
+- En l’absence d’heure, le système propose 09:00.
+- Le module actuel vérifie la disponibilité par journée : si un médecin a déjà un rendez-vous actif ce jour-là, il est considéré indisponible pour cette date. Il ne dispose pas d’un planning détaillé des horaires de travail.
+- La réservation reste soumise à une confirmation du médecin si le statut créé est « en_attente ».
+
+AUCUNE CLÉ API N’EST NÉCESSAIRE.
+
+FICHIERS DE LA FONCTIONNALITÉ
+- controller/AppointmentAssistantController.php : reçoit les messages et gère le parcours de réservation.
+- model/AppointmentRequestParser.php : analyse les formulations et extrait les critères du rendez-vous.
+- assets/appointment-assistant.js : gère l’interface et les échanges avec le contrôleur.
+- view/front/rendezvous/index.php : affiche l’assistant dans la page Rendez-vous.

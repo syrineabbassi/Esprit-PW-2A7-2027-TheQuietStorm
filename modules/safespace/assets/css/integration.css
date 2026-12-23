@@ -1,0 +1,99 @@
+/* =====================================================================
+   assets/css/integration.css : module 5 Minutes Safe Space dans The Quiet Storm
+   Chargé APRÈS assets/style.css du projet et safespace.css du module.
+   1. Les variables de couleur du module prennent la palette du projet
+      (beige #F4EFE6 / vert sauge #7A917E / aubergine #5A334A).
+   2. Les classes du module absentes du projet (btn-small, filters, stat-card…)
+      sont redéfinies dans le style du projet (coins arrondis, mêmes couleurs).
+   ===================================================================== */
+:root {
+    --merlot: #5A334A;  --aubergine: #5A334A; --prune: #6A5262;  --bordeaux: #8E3B46;
+    --creme: #F4EFE6;   --asperge: #D9CFBD;   --taupe: #CBBFAA;  --eucalyptus: #7A917E;
+    --olive: #3E5242;   --mountain: #4F6653;  --pine: #3A1F2D;
+}
+
+/* ---------- Textes ---------- */
+.eyebrow { letter-spacing: .15em; font-size: .75rem; font-weight: 700; color: #4F6653; margin: 0; text-transform: uppercase; }
+.small { font-size: .85rem; }
+.admin-title { margin: 6px 0 18px; }
+.section-title { margin-top: 2rem; }
+.safespace-note { text-align: center; margin: 0 0 32px; }
+body.front.safespace .safespace-note { background: rgba(251, 248, 242, .85); border-radius: 999px; padding: 6px 14px; }
+
+/* ---------- Boutons (variantes du module) ---------- */
+.btn-small { padding: 7px 14px; font-size: 13px; }
+.btn-ghost { background: transparent; color: var(--aub); box-shadow: inset 0 0 0 1.5px var(--aub); }
+.btn-ghost:hover { background: var(--aub); color: var(--beige); }
+.btn-danger { background: #8E3B46; }
+.btn-danger:hover { background: #6F2A33; }
+.btn-full { width: 100%; }
+
+/* ---------- Messages et erreurs ---------- */
+.flash-error { background: #F4DDE0; color: #7A2B35; }
+.flash-success { background: #DCE5DD; color: #33503A; }
+.error { display: block; min-height: 1.1em; color: #8E3B46; font-size: 13px; font-weight: 600; margin-top: 4px; }
+
+/* ---------- Formulaires ---------- */
+label.inline { display: inline; margin: 0 0 0 .5rem; font-weight: 500; }
+.current-image input[type=checkbox] { width: auto; }
+.form-card { max-width: 860px; }
+.form-card .row { grid-template-columns: repeat(3, 1fr); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+/* ---------- Onglets du module (back) ---------- */
+.module-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.module-tabs a { padding: 7px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card);
+                 text-decoration: none; font-weight: 600; }
+.module-tabs a.active, .module-tabs a:hover { background: var(--aub); border-color: var(--aub); color: var(--beige); }
+
+/* ---------- Listes (back) ---------- */
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 10px; }
+.card-head h2 { margin: 0; }
+.card-head .btn, .category-list-actions .btn, .list-add-button { margin-top: 0; transform: none; }
+.category-list-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.filters input, .filters select { width: auto; flex: 1 1 170px; }
+.filters .btn, .filters button { margin-top: 0; }
+.actions form { display: inline-flex; }
+.thumb { border-radius: 10px; }
+.thumb-empty { background: var(--beige); }
+
+/* ---------- Statistiques ---------- */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.stat-card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--sage); border-radius: 14px;
+             padding: 16px; box-shadow: 0 10px 30px -22px rgba(90, 51, 74, .5); }
+.stat-card .label { font-size: 13px; color: var(--muted); }
+.stat-card .value { font-size: 1.8rem; font-weight: 700; }
+.value.ok { color: #4F6653; }
+.value.ko { color: #8E3B46; }
+.two-cols { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start; }
+.bar-track { border-radius: 999px; background: rgba(122, 145, 126, .15); }
+.bar-fill { border-radius: 999px; }
+
+/* ---------- Front : catalogue et exercice ---------- */
+.hero.hero-small { padding: 0 0 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.hero.hero-small h1 { margin: 6px 0 4px; }
+.chip { background: #FFFDF9; border-color: var(--line); font-weight: 500; }
+.chip.active, .chip:hover { background: var(--aub); border-color: var(--aub); color: var(--beige); }
+.exo-card { background: #FFFDF9; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.exo-card:hover { box-shadow: 0 14px 30px -18px rgba(90, 51, 74, .5); color: var(--aub); }
+.exo-visual { background: linear-gradient(135deg, #5A334A, #3A1F2D); }
+.rings { box-shadow: 0 0 0 10px rgba(122, 145, 126, .55), 0 0 0 20px rgba(122, 145, 126, .3), 0 0 0 30px rgba(122, 145, 126, .15); }
+.exo-image { border-radius: 14px; }
+.exo-player { border-radius: 18px; background: linear-gradient(160deg, #5A334A, #3A1F2D); }
+.exo-player .btn { margin-top: 0; box-shadow: none; }
+.exo-player .btn:hover { background: var(--sage); color: #2A1522; }
+.exercise-cue { width: 160px; height: 160px; margin: 1rem auto 1.5rem; border-radius: 50%; display: grid; place-items: center;
+                background: rgba(122, 145, 126, .35); box-shadow: 0 0 0 12px rgba(122, 145, 126, .18); }
+.exercise-cue-icon { font-size: 3.4rem; line-height: 1; }
+.timer { color: var(--beige); }
+.breath { background: var(--sage); color: #2A1522; }
+.breath.inhale { background: #9DB3A1; }
+.breath.hold   { background: var(--sage); }
+.breath.exhale { background: #4F6653; color: var(--beige); }
+
+@media (max-width: 800px) {
+    .two-cols, .form-card .row { grid-template-columns: 1fr; }
+}
+
+.stat-card .small-value { font-size: 1.2rem; overflow-wrap: anywhere; }

@@ -1,291 +1,91 @@
-# The Quiet Storm
+# The Quiet Storm (MVC PHP / PDO / sessions)
 
-**Mental health and addiction awareness platform**
+Plateforme de soutien en santé mentale — projet Web 2A (module **gestion des utilisateurs**, sécurité & sessions, validation des saisies).
 
-*Un esprit plus sain, un avenir plus lumineux.*
+## Prérequis
+PHP 8.1+ (extensions `pdo_mysql`, `mbstring`, `fileinfo`, `openssl`), MySQL / MariaDB, XAMPP ou équivalent. Aucune dépendance Composer.
 
-![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-PDO-4479A1?logo=mysql&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-green)
+## Installation (XAMPP)
+1. Copier le dossier dans `htdocs/thequietstorm`.
+2. Dans phpMyAdmin, importer `sql/thequietstorm.sql` (crée la base, les tables **et le compte admin**).
+   *Base déjà créée avant la v2 ?* exécuter `sql/migration_v2.sql`, puis `sql/migration_v5_rendezvous.sql` (et `sql/migration_v6_rendezvous_affectation.sql` si la colonne `id_medecin` doit devenir nullable).
+3. Adapter `config.php` si besoin : `BASE_URL` (nom du dossier), `DB_HOST / DB_NAME / DB_USER / DB_PASS`.
+4. Ouvrir `http://localhost/thequietstorm/`.
 
----
+Compte administrateur : `admin@thequietstorm.tn` / `Admin@123` → **à changer dès la première connexion** (Mon profil).
+Le dossier `assets/uploads/` et `storage/` doivent être accessibles en écriture.
 
-## Table of Contents
+## E-mails (lien « mot de passe oublié » / lien envoyé par l'admin)
+- **Développement (par défaut)** : `MAIL_MODE = 'log'`. Aucun mail n'est envoyé : le lien s'affiche directement à l'écran et est écrit dans `storage/mail.log`.
+- **Envoi réel** (Gmail) : activer la validation en 2 étapes du compte Google, créer un *mot de passe d'application*, puis dans `config.php` :
+  `MAIL_MODE = 'smtp'`, `SMTP_USER` = votre adresse Gmail, `SMTP_PASS` = le mot de passe d'application (16 caractères), `MAIL_FROM` = la même adresse.
+  (smtp.gmail.com, port 587, `SMTP_SECURE = 'tls'` : déjà réglés.) Si l'envoi échoue, la cause est écrite dans `storage/mail.log`.
+- Derrière un nom de domaine, renseigner `APP_URL` (ex. `https://monsite.tn`) pour que les liens envoyés soient fiables.
 
-1. [Overview](#overview)
-2. [Problem Statement and Objectives](#problem-statement-and-objectives)
-3. [Features](#features)
-4. [Tech Stack](#tech-stack)
-5. [Architecture](#architecture)
-6. [Database](#database)
-7. [Getting Started](#getting-started)
-8. [Team and Responsibilities](#team-and-responsibilities)
-9. [Git Workflow](#git-workflow)
-10. [Design Guidelines](#design-guidelines)
-11. [Sustainable Development Goals](#sustainable-development-goals)
-12. [Roadmap](#roadmap)
-13. [Academic Context](#academic-context)
-14. [License](#license)
-15. [Acknowledgments](#acknowledgments)
+## Fonctionnalités « utilisateurs »
+| Domaine | Détail |
+|---|---|
+| CRUD (admin) | liste avec recherche / filtre par rôle / pagination, fiche détaillée, ajout, modification, suppression, export CSV |
+| Rôles | `utilisateur`, `medecin` (validé par l'admin), `admin` ; le rôle est relu en base à chaque requête |
+| Comptes | valider / **refuser avec motif** un médecin, bloquer / débloquer, **déverrouiller** après 5 échecs, **désactiver** son compte (réactivé à la reconnexion), supprimer son compte |
+| Mot de passe | « oublié » par e-mail (lien à usage unique, 30 min, hash SHA-256 en base), lien envoyé par l'admin, historique des demandes, changement depuis le profil |
+| Données perso | téléchargement JSON de ses données (profil + connexions) |
+| Journal | historique des connexions (succès / échecs / IP) |
 
----
+## Module Rendez-vous (Molka)
+- **Patient** : choisit une spécialité, puis un médecin actif dans la liste dynamique, renseigne ses coordonnées, le motif, la date/heure et le questionnaire pré-consultation. Il ne voit que ses propres demandes et leur statut.
+- **Médecin** : voit uniquement les rendez-vous qui lui sont affectés, consulte les informations de pré-consultation, accepte ou refuse une demande, reporte un créneau et remplit le compte-rendu après confirmation. Ses statistiques ne comptent que ses propres consultations.
+- **Administrateur** : voit tous les rendez-vous, filtre par médecin / spécialité / statut, affecte un médecin, annule une demande et consulte les statistiques globales (taux d'annulation, totaux par médecin et par spécialité).
+- Les accès médecin sont filtrés côté SQL par son identifiant de session ; les formulaires POST utilisent le jeton CSRF et toutes les données sont revalidées côté PHP.
 
-## Overview
+## Sécurité (workshop sessions & sécurité)
+`password_hash` / `password_verify` · requêtes préparées PDO (`EMULATE_PREPARES = false`) · échappement `e()` en sortie · jeton CSRF sur tous les POST ·
+`session_regenerate_id(true)` à la connexion · cookie HttpOnly + SameSite=Lax (+ Secure en HTTPS) · `session.use_strict_mode` · expiration après 30 min d'inactivité ·
+en-têtes `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Content-Security-Policy` · contrôle du rôle sur chaque page sensible ·
+verrouillage 15 min après 5 échecs · messages d'erreur génériques · téléversement d'image contrôlé (type MIME réel, 2 Mo, nom aléatoire).
 
-**The Quiet Storm** is an interactive web platform that combines emotional tracking, psychological education and addiction awareness. It helps users identify and express their emotions, understand how addiction works, and find support resources, in an accessible, confidential and non-judgmental space.
+## Contrôle de saisie
+- **Serveur (PHP)** : `helpers/validation.php` (inscription, profil, ajout / modification admin, mot de passe, motif de refus, upload) et la validation intégrée à `RendezVousController` (coordonnées, spécialité, médecin, date future, motif, questionnaire, compte-rendu).
+  C'est **le seul contrôle qui fait foi**.
+- **Aucun attribut HTML de validation** (`required`, `pattern`, `minlength`, `type="email"`…) dans les formulaires : ils ne bloquent jamais l'envoi.
+- **Confort (JavaScript, facultatif)** : `assets/app.js` applique les règles communes (`data-rule`, `data-match`, `data-req-role`) et `assets/rendezvous.js` gère la liste dynamique des médecins et la date minimale.
+  Si le JavaScript est désactivé, le formulaire part quand même et le PHP affiche les erreurs.
 
-The user journey follows five steps: **Feel → Identify → Understand → Explore → Track your progress.**
-
-It is aimed at:
-
-- people experiencing psychological difficulties,
-- people facing addictive behaviors,
-- people engaged in a recovery process.
-
-> **Disclaimer:** The Quiet Storm is an information and guidance tool. It does not provide any diagnosis and does not replace a healthcare professional.
-
----
-
-## Problem Statement and Objectives
-
-**Problem statement:** How can we make the understanding of emotions and awareness of addictions more accessible through an inclusive and interactive digital platform?
-
-**Objectives**
-
-- Help users identify and express their emotions.
-- Raise awareness of psychological experiences.
-- Explain the mechanisms of addiction.
-- Encourage prevention and help-seeking.
-- Offer an accessible, confidential and non-judgmental experience.
-
----
-
-## Features
-
-The platform is organized into six modules.
-
-| # | Module | Description |
-|---|--------|-------------|
-| 1 | **Seeds of positivity** |users discover uplifting affirmations that encourage self-confidence, self-love, and personal growth. |
-| 2 | **Emotional Weather** | Users log their daily emotional state through a symbolic weather metaphor. |
-| 3 | **5 Minutes Safe Space** | Short breathing, relaxation and meditation exercises, organized by category, duration and level. |
-| 4 | **Letters to Myself** | A private space to write letters to oneself, with writing prompts. |
-| 5 | **Invisible Cycle** | An interactive walkthrough of the stages of the addiction cycle. |
-| 6 | **Beyond the Streak** | Track and celebrate personal progress, efforts and achievements. |
-
-The platform has two parts:
-
-- **Front Office:** the visible part, for visitors and users.
-- **Back Office:** restricted to administrators and authorized users.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| Front end | HTML5, CSS3, JavaScript |
-| Back end | PHP (object-oriented, MVC architecture) |
-| Database | MySQL, accessed through PDO |
-| Local server | XAMPP (Apache, PHP, MySQL) |
-| Version control | Git and GitHub |
-| Editor | Visual Studio Code |
-
----
-
-## Architecture
-
-The project follows the **MVC (Model, View, Controller)** pattern.
-
+## Architecture MVC
 ```
-Esprit-PW-2A7-2027-TheQuietStorm/
-├── config/            # Database connection (PDO)
-├── controller/        # Controllers, one or more per module
-├── model/             # Entity classes and database access
-├── view/
-│   ├── front/         # Front Office (users)
-│   └── back/          # Back Office (administration)
-├── assets/
-│   ├── css/           # Stylesheets
-│   ├── js/            # JavaScript files
-│   └── images/        # Images and icons
-├── database/          # SQL scripts
-├── index.php          # Entry point
-└── README.md
+config.php              paramètres + class config { getConnexion() } (PDO singleton)
+helpers/functions.php   session, en-têtes, CSRF, messages flash, gardes d'accès, modules()
+helpers/validation.php  règles de validation serveur
+helpers/Mailer.php      envoi SMTP natif (ou journal dans storage/mail.log)
+model/                  classes d'entités : User, LoginLog, PasswordReset, RendezVous
+                        + un modèle vide par module restant (Meteo, Exercice, Suivi, Forum, Evenement)
+controller/             classes : UserController, AuthController, LoginLogController, PasswordResetController,
+                        RendezVousController + un contrôleur vide par module restant
+view/front/             pages de l'utilisateur + un dossier par module (dont rendezvous)
+view/back/              pages de l'admin + un dossier par module (dont rendezvous)
+assets/                 style.css · app.js · rendezvous.js · img/ · uploads/
+sql/                    thequietstorm.sql · migrations v2 à v6
+TASKS.md                répartition des tâches (6 personnes)
 ```
 
-| Part | Role |
-|------|------|
-| **Model** | Talks to the database with PDO and represents the data. |
-| **View** | HTML and CSS pages that display the data. |
-| **Controller** | Receives the request, calls the model, then chooses the view. |
+### Répartition des rôles (comme le projet d'exemple)
+- **Modèle** : une classe = une ligne de table. Attributs privés, constructeur, getters/setters. **Aucune requête SQL.**
+- **Contrôleur** : une classe = les actions de la table. Chaque méthode fait ses requêtes avec `config::getConnexion()` (PDO préparé), valide, met un message flash et redirige.
+- **Vue** : la page HTML. En haut de page, elle inclut le contrôleur, et si le formulaire est soumis (`POST`), elle appelle la méthode du contrôleur ; le contrôleur redirige ensuite vers la page.
+  Les formulaires postent vers **leur propre page** (`login.php`, `profile.php`, `users.php`…), pas vers un fichier contrôleur séparé.
 
-Request flow: **URL → `index.php` → Controller → Model → Controller → View**.
-
----
-
-## Database
-
-- Database name: `quiet_storm`
-- Script: `database/quiet_storm.sql`
-- Default local connection: host `localhost`, user `root`, empty password.
-
-Example, module *5 Minutes Safe Space*:
-
-| Table | Main columns |
-|-------|--------------|
-| `categorie` | `id_categorie` (PK), `nom_categorie`, `description`, `icone` |
-| `exercice` | `id_exercice` (PK), `nom_exercice`, `description`, `duree`, `instructions`, `image`, `niveau`, `id_categorie` (FK) |
-
-Relationship: one category contains zero or many exercises (0,N), and each exercise belongs to exactly one category (1,1).
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- [XAMPP](https://www.apachefriends.org/) (Apache, PHP and MySQL)
-- [Git](https://git-scm.com/)
-- [Visual Studio Code](https://code.visualstudio.com/)
-
-### Installation
-
-1. **Start the services.** In the XAMPP Control Panel, start **Apache** and **MySQL**.
-
-2. **Clone the repository** into the `htdocs` folder:
-
-   ```bash
-   cd C:\xampp\htdocs
-   git clone https://github.com/syrineabbassi/Esprit-PW-2A7-2027-TheQuietStorm.git
-   cd Esprit-PW-2A7-2027-TheQuietStorm
-   ```
-
-3. **Create the database.**
-   - Open `http://localhost/phpmyadmin`.
-   - Click **Import**, choose `database/quiet_storm.sql`, then click **Import**.
-
-4. **Check the connection settings** in `config/` if your MySQL user or password is different from the default.
-
-5. **Open the application:**
-
-   ```
-   http://localhost/Esprit-PW-2A7-2027-TheQuietStorm/
-   ```
-
-### Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| "Not Found" page | The project folder is not directly inside `htdocs`, or it is nested twice. |
-| "Erreur de connexion" | MySQL is not started, or the database name, user or password is wrong. |
-| Page shows no data | The SQL script was not imported. |
-
----
-
-## Team and Responsibilities
-
-| Student | Module | Responsibility |
-|---------|--------|----------------|
-| Molka Miadi | Seeds of positivity | creating positive affirmations that inspire self-confidence and growth. |
-| Khalil Jarboui | Emotional Weather | Track users' moods and emotions. |
-| Syrine Abbassi | 5 Minutes Safe Space | Breathing and relaxation exercises. |
-| Fatma Ben Hlima | Letters to Myself | Personal letters and writing prompts. |
-| Meriem Houas | Invisible Cycle | Interactive journey through the addiction cycle. |
-| Mehdi Snoussi | Beyond the Streak | Progress tracking and personal achievements. |
-
----
-
-## Git Workflow
-
-Each student works on their own branch and never pushes directly to `main`.
-
-```bash
-git checkout -b feature/<module-name>     # create your branch
-git add .
-git commit -m "Short and clear description"
-git push -u origin feature/<module-name>
+Exemple (inscription) :
+```php
+// view/front/register.php
+require_once __DIR__ . '/../../controller/AuthController.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') (new AuthController())->register($_POST);
+```
+```php
+// controller/AuthController.php
+$err = validateUserData($d, 0, true, $this->users);
+if ($err) { rememberOld($d); flashErrors($err); redirect('view/front/register.php'); }
+$this->users->add(User::fromArray($d));
 ```
 
-Then open a **Pull Request** on GitHub so the team can review it before merging into `main`.
-
-Before starting to work each day:
-
-```bash
-git checkout main
-git pull
-git checkout feature/<module-name>
-git merge main
-```
-
----
-
-## Design Guidelines
-
-The visual identity is inspired by forest and nature: calm, serenity and reconnection with oneself.
-
-| Color | Hex |
-|-------|-----|
-| Merlot | `#350B1B` |
-| Aubergine | `#451437` |
-| Prune | `#6B3A5B` |
-| Bordeaux | `#6B2430` |
-| Cream | `#F1EAD2` |
-| Limestone | `#D8C79B` |
-| Taupe | `#B39F86` |
-| Eucalyptus | `#7E8D6B` |
-| Olive dark | `#3B4216` |
-| Mountain View | `#3B5226` |
-| Pine Grove | `#12281F` |
-| Navy Blue | `#0B3C5D` |
-
-**Typography:** an editorial serif font for titles, a readable sans-serif font for text.
-**Decorative elements:** thin lines, concentric patterns and overlays.
-
----
-
-## Sustainable Development Goals
-
-| SDG | Contribution |
-|-----|--------------|
-| **SDG 3: Good Health and Well-being** | Mental health awareness, addiction prevention, guidance to support structures. |
-| **SDG 4: Quality Education** | Education on mental health, fighting misconceptions and misinformation. |
-| **SDG 9: Industry, Innovation and Infrastructure** | Use of web technologies for educational purposes. |
-| **SDG 10: Reduced Inequalities** | Easy access to information, inclusive interface. |
-
----
-
-## Roadmap
-
-- [x] Analysis of existing platforms, use cases and graphic identity
-- [x] MVC project structure
-- [ ] CRUD operations for each module
-- [ ] Form validation and security
-- [ ] Mobile version
-- [ ] More resources and partnerships in Tunisia
-- [ ] Progressive Arabic content
-- [ ] Smarter recommendations
-- [ ] Community space, only once human moderation and suitable safety procedures are available
-
----
-
-## Academic Context
-
-Developed as part of the **Projet Technologies Web (PW), class 2A7**, 2nd year of the Engineering Program at **Esprit School of Engineering**, Tunisia. Academic year **2026–2027**.
-
----
-
-## License
-
-This project is licensed under the **MIT License**. You are free to use, modify and redistribute it, provided the original copyright notice is kept.
-
----
-
-## Acknowledgments
-
-- Esprit School of Engineering for the academic supervision.
-- Our tutors and supervisors for their guidance.
-- Reference platforms that inspired our analysis: [PsyQuilibre](https://psyquilibre.tn/), [Psycom](https://www.psycom.org/), [Mr Le Psy](https://mpsy.tn/) and [Drogues Info Service](https://www.drogues-info-service.fr/).
+## Répartition
+Voir `TASKS.md`.

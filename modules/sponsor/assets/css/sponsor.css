@@ -1,0 +1,22 @@
+/* Styles propres au module Sponsor (le reste vient du template partagé style.css / complete.css). */
+.lead { max-width: 760px; font-size: 1.1rem; }
+.narrow { max-width: 540px; margin: 2rem auto; }
+.nav-sep { color: var(--taupe); }
+.check { display: flex; align-items: center; gap: .6rem; }
+.check input { width: auto; min-height: 0; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
+.card-event { display: block; text-decoration: none; color: var(--merlot); background: #fffdf6; border: 1px solid var(--taupe); transition: transform .15s, border-color .15s; }
+.card-event:hover { transform: translateY(-3px); border-color: var(--merlot); }
+.card-event img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.card-event > div { padding: 20px; }
+.card-event h2 { font-size: 1.4rem; }
+.hero-img { width: 100%; max-height: 240px; object-fit: cover; margin-bottom: 20px; }
+
+.badge-en_attente { background: #f3ead0; color: #7a5a14; }
+.badge-valide { background: #e3ead9; color: var(--mountain); }
+.badge-refuse { background: #f3dfdc; color: var(--bordeaux); }
+.badge-niveau { background: var(--asperge); color: var(--merlot); }
+
+@media (max-width: 850px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .cards { grid-template-columns: 1fr; } }
