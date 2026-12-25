@@ -3,18 +3,24 @@
 require_once __DIR__ . '/../../session.php';
 require_once __DIR__ . '/../../Controller/CategorieC.php';
 exigerAdmin();
-
+//Récupération des statistiques
 $categorieC = new CategorieC();
 $list    = $categorieC->statistiquesCategories();
-$globales = $categorieC->statistiquesGlobales();
+
+// Appelle la fonction statistiquesCategories()
+// Elle récupère les statistiques de chaque catégorie
+
+$globales = $categorieC->statistiquesGlobales();// Appelle statistiquesGlobales()
+// Elle récupère les statistiques générales de toutes les catégories
 
 // Catégorie la plus remplie (la liste est déjà triée par nombre d'exercices)
 $top = (!empty($list) && $list[0]['nb_exercices'] > 0) ? $list[0] : null;
 
 // Valeur max pour calculer la longueur des barres
 $max = 0;
-foreach ($list as $c) {
-    $max = max($max, (int) $c['nb_exercices']);
+foreach ($list as $c) { //Parcourt toutes les catégories.À chaque tour, $c représente une catégorie
+    $max = max($max, (int) $c['nb_exercices']);// Compare la valeur actuelle de $max avec le nombre d'exercices de la catégorie actuelle
+    // Conserve la plus grande valeur
 }
 
 // Couleurs de la charte (une par catégorie)

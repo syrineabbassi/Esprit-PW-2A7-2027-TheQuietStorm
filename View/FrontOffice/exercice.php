@@ -10,7 +10,7 @@ if (!$exercice) {
     header('Location: safespace.php');
     exit;
 }
-$etapes = array_filter(explode("\n", $exercice['instructions']));
+$etapes = array_filter(array_map('trim', explode("\n", $exercice['instructions'])));
 $categorie = mb_strtolower(trim($exercice['nom_categorie']), 'UTF-8');
 $estRespiration = $categorie === 'respiration';
 $classeIndice = $categorie === 'relaxation' ? 'relaxation' : ($categorie === 'méditation' ? 'meditation' : 'autre');
@@ -36,9 +36,9 @@ require __DIR__ . '/header.php';
         <?php } ?>
 
         <h2>Étapes</h2>
-        <ol class="steps">
+        <ol class="steps" id="steps">
             <?php foreach ($etapes as $etape) { ?>
-                <li><?= htmlspecialchars($etape) ?></li>
+                <li><?= htmlspecialchars(trim($etape)) ?></li>
             <?php } ?>
         </ol>
     </div>
@@ -50,8 +50,11 @@ require __DIR__ . '/header.php';
             <div class="exercise-cue cue-<?= htmlspecialchars($classeIndice) ?>" aria-live="polite">
                 <span class="exercise-cue-icon" aria-hidden="true"><?= htmlspecialchars($exercice['icone'] ?: '🌿') ?></span>
             </div>
+            <p class="step-label" id="stepLabel" aria-live="polite"></p>
         <?php } ?>
-        <div class="timer" id="timer" data-minutes="<?= (int) $exercice['duree'] ?>">
+        <div class="timer" id="timer" data-minutes="<?= (int) $exercice['duree'] ?>"
+             data-nom="<?= htmlspecialchars($exercice['nom_exercice']) ?>"
+             data-intro="<?= htmlspecialchars($exercice['description']) ?>">
             <?= str_pad((string) (int) $exercice['duree'], 2, '0', STR_PAD_LEFT) ?>:00
         </div>
         <div class="player-actions">
@@ -59,6 +62,21 @@ require __DIR__ . '/header.php';
             <button type="button" class="btn btn-ghost" id="resetBtn">Recommencer</button>
         </div>
         <p class="small muted" id="doneMsg" hidden>Bravo, vous avez pris <?= (int) $exercice['duree'] ?> minutes pour vous. 🌿</p>
+
+        <div class="voice-panel" id="voicePanel" hidden>
+            <h3>🔊 Guide vocal</h3>
+            <label class="voice-rate">Vitesse
+                <select id="voiceRate">
+                    <option value="0.6">Lente</option>
+                    <option value="1" selected>Normale</option>
+                    <option value="1.6">Rapide</option>
+                </select>
+            </label>
+            <div class="voice-actions">
+                <button type="button" class="btn btn-small" id="listenBtn">▶ Écouter les étapes</button>
+                <button type="button" class="btn btn-ghost btn-small" id="voiceStopBtn">■ Stop</button>
+            </div>
+        </div>
     </div>
 </section>
 <?php require __DIR__ . '/footer.php'; ?>

@@ -62,7 +62,7 @@ class CategorieC
         $sql = "SELECT
                     (SELECT COUNT(*) FROM categorie) AS nb_categories,
                     (SELECT COUNT(*) FROM exercice)  AS nb_exercices,
-                    (SELECT COUNT(*) FROM categorie c
+                    (SELECT COUNT(*) FROM categorie c 
                       WHERE NOT EXISTS (SELECT 1 FROM exercice e WHERE e.id_categorie = c.id_categorie)) AS nb_vides,
                     (SELECT COALESCE(ROUND(AVG(duree), 1), 0) FROM exercice) AS duree_moyenne";
         $db = config::getConnexion();
@@ -106,7 +106,7 @@ class CategorieC
         $errors = [];
         if ($nom === '') {
             $errors['nom_categorie'] = 'Le nom est obligatoire.';
-        } elseif (mb_strlen($nom) < 3 || mb_strlen($nom) > 50) { //mb_strlen() : calcule le nombre de caractères.
+        } elseif (mb_strlen($nom) < 3 || mb_strlen($nom) > 50) { //
             $errors['nom_categorie'] = 'Le nom doit contenir entre 3 et 50 caractères.';
         } elseif (!preg_match('/^[\p{L}\s\'-]+$/u', $nom)) {
             $errors['nom_categorie'] = 'Lettres, espaces, apostrophes ou tirets uniquement.';
