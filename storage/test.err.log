@@ -1,0 +1,382 @@
+[Thu Dec 10 07:57:21 2026] PHP 8.2.12 Development Server (http://127.0.0.1:52946) started
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52949 Accepted
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52949 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52949 Closing
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52950 Accepted
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52950 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52950 Closing
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52952 Accepted
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52952 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52952 Closing
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52953 Accepted
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52953 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52953 Closing
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52955 Accepted
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52955 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:22 2026] 127.0.0.1:52955 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52956 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52956 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52956 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52958 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52958 [302]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52958 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52959 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52959 [403]: GET /View/back/sentiments.php
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52959 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52961 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52961 [403]: GET /View/back/meteo.php?action=admin
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52961 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52963 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52963 [200]: GET /View/front/meteo.php?action=sentiments
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52963 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52965 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52965 [200]: GET /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52965 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52967 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52967 [200]: POST /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52967 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52969 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52969 [302]: POST /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52969 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52972 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52972 [302]: POST /View/back/sentiments.php?action=edit&id=6
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52972 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52975 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52975 [200]: POST /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52975 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52977 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52977 [302]: POST /View/back/meteo.php?action=addScenario
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52977 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52980 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52980 [302]: POST /View/back/meteo.php?action=editScenario&id=6
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52980 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52983 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52983 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52983 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52985 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52985 [302]: POST /View/back/sentiments.php?action=delete
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52985 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52988 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52988 [200]: GET /View/front/meteo.php?action=choose&scenario=6
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52988 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52990 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52990 [200]: GET /View/front/meteo.php?action=choose&scenario=6
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52990 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52992 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52992 [200]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52992 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52994 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52994 [403]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52994 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52996 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52996 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52996 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52998 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52998 [200]: GET /View/front/meteo.php?action=choose&scenario=6
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:52998 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53000 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53000 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53000 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53006 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53006 [200]: GET /View/front/meteo.php?action=result&id=1
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53006 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53008 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53008 [200]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53008 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53010 Accepted
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53010 [200]: GET /View/front/meteo.php?action=choose&scenario=6
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53010 Closing
+[Thu Dec 10 07:57:23 2026] 127.0.0.1:53012 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53012 [404]: GET /View/front/meteo.php?action=result&id=1
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53012 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53014 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53014 [404]: POST /View/front/meteo.php?action=delete
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53014 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53016 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53016 [200]: GET /View/back/meteo.php?action=admin
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53016 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53019 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53019 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53019 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53024 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53024 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53024 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53027 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53027 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53027 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53029 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53029 [302]: POST /View/back/meteo.php?action=deleteScenario
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53029 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53034 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53034 [302]: POST /View/back/meteo.php?action=editScenario&id=6
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53034 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53036 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53036 [404]: GET /View/front/meteo.php?action=choose&scenario=6
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53036 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53038 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53038 [200]: GET /View/front/meteo.php?action=result&id=1
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53038 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53040 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53040 [200]: POST /View/back/meteo.php?action=addScenario
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53040 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53042 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53042 [302]: POST /View/front/meteo.php?action=delete
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53042 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53045 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53045 [302]: POST /View/back/meteo.php?action=deleteScenario
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53045 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53048 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53048 [302]: POST /View/back/sentiments.php?action=delete
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53048 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53051 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53051 [404]: GET /View/front/safespace.php - No error
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53051 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53052 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53052 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53053 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53053 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53055 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53055 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53055 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53057 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53057 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53059 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53059 [200]: POST /View/back/sentiments.php?action=edit&id=5
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53059 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53062 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53062 [302]: POST /View/back/sentiments.php?action=edit&id=5
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53062 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53064 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53064 [200]: POST /View/back/meteo.php?action=addScenario
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53064 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53066 Accepted
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53066 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53066 Closing
+[Thu Dec 10 07:57:24 2026] 127.0.0.1:53067 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53067 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53067 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53069 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53069 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53069 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53070 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53070 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53070 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53072 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53072 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53072 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53073 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53073 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53073 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53075 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53075 [200]: GET /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53075 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53077 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53077 [302]: POST /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53077 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53080 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53080 [302]: POST /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53080 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53083 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53083 [302]: POST /View/back/sentiments.php?action=add
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53083 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53086 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53086 [302]: POST /View/back/meteo.php?action=addScenario
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53086 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53092 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53092 [200]: GET /View/front/meteo.php?action=choose&scenario=7
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53092 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53094 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53094 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53094 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53097 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53097 [200]: GET /View/front/meteo.php?action=result&id=5
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53097 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53099 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53099 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53099 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53101 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53101 [200]: GET /View/front/meteo.php?edit=5
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53101 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53103 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53103 [200]: GET /View/front/meteo.php?edit=5&reset=1
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53103 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53105 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53105 [200]: POST /View/back/sentiments.php?action=edit&id=8
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53105 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53108 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53108 [403]: GET /View/back/sentiments.php?action=replace&id=8
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53108 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53110 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53110 [200]: POST /View/back/sentiments.php?action=replace&id=8
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53110 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53113 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53113 [200]: POST /View/back/sentiments.php?action=replace&id=8
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53113 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53117 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53117 [200]: POST /View/back/sentiments.php?action=replace&id=8
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53117 Closing
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53123 Accepted
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53123 [200]: POST /View/back/sentiments.php?action=replace&id=8
+[Thu Dec 10 07:57:25 2026] 127.0.0.1:53123 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53127 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53127 [302]: POST /View/back/sentiments.php?action=replace&id=8
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53127 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53132 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53132 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53132 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53135 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53135 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53135 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53137 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53137 [200]: GET /View/front/meteo.php?action=choose&scenario=7
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53137 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53139 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53139 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53139 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53141 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53141 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53141 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53143 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53143 [302]: POST /View/back/meteo.php?action=addScenario
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53143 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53146 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53146 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53146 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53148 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53148 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53148 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53150 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53150 [302]: POST /View/front/meteo.php?action=delete
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53150 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53152 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53152 [200]: GET /View/front/meteo.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53152 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53154 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53154 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53154 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53155 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53155 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53155 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53157 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53157 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53157 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53158 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53158 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53158 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53160 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53160 [200]: GET /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53160 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53162 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53162 [200]: GET /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53162 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53165 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53165 [200]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53165 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53167 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53167 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53167 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53170 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53170 [200]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53170 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53172 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53172 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53172 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53174 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53174 [404]: GET /View/front/catalogue.php?action=detail&id=11
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53174 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53176 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53176 [404]: GET /View/front/catalogue.php?action=editSentiment&id=11
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53176 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53178 Accepted
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53178 [404]: POST /View/front/catalogue.php?action=deleteSentiment
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53178 Closing
+[Thu Dec 10 07:57:26 2026] 127.0.0.1:53180 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53180 [302]: POST /View/front/catalogue.php?action=editSentiment&id=11
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53180 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53182 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53182 [200]: GET /View/front/catalogue.php?action=detail&id=11
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53182 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53184 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53184 [302]: POST /View/front/catalogue.php?action=addCarte
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53184 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53187 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53187 [200]: POST /View/front/catalogue.php?action=addCarte
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53187 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53189 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53189 [404]: GET /View/front/meteo.php?action=choose&scenario=9
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53189 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53191 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53191 [404]: GET /View/front/catalogue.php?action=editCarte&id=9
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53191 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53193 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53193 [302]: POST /View/front/catalogue.php?action=editCarte&id=9
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53193 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53195 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53195 [200]: GET /View/front/catalogue.php?action=cartes
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53195 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53197 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53197 [302]: POST /View/front/meteo.php?action=save
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53197 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53200 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53200 [200]: GET /View/front/catalogue.php?action=detail&id=11
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53200 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53203 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53203 [302]: POST /View/front/meteo.php?action=delete
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53203 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53205 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53205 [302]: POST /View/front/catalogue.php?action=editSentiment&id=11
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53205 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53207 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53207 [200]: POST /View/front/catalogue.php?action=editSentiment&id=11
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53207 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53209 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53209 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53209 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53211 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53211 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53211 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53213 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53213 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53213 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53215 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53215 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53215 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53217 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53217 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53217 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53219 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53219 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53219 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53221 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53221 [302]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53221 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53223 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53223 [200]: POST /View/front/catalogue.php?action=addSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53223 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53226 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53226 [302]: POST /View/front/catalogue.php?action=deleteSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53226 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53229 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53229 [302]: POST /View/front/catalogue.php?action=deleteCarte
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53229 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53231 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53231 [302]: POST /View/front/catalogue.php?action=deleteSentiment
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53231 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53235 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53235 [404]: POST /View/front/catalogue.php?action=editSentiment&id=1
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53235 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53237 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53237 [200]: GET /View/front/login.php
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53237 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53238 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53238 [302]: POST /View/front/login.php
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53238 Closing
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53240 Accepted
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53240 [200]: GET /View/back/sentiments.php
+[Thu Dec 10 07:57:27 2026] 127.0.0.1:53240 Closing
+[Thu Dec 10 07:57:28 2026] 127.0.0.1:53244 Accepted
+[Thu Dec 10 07:57:28 2026] 127.0.0.1:53244 [302]: POST /View/back/meteo.php?action=deleteScenario
+[Thu Dec 10 07:57:28 2026] 127.0.0.1:53244 Closing
+[Thu Dec 10 07:57:28 2026] 127.0.0.1:53247 Accepted
+[Thu Dec 10 07:57:28 2026] 127.0.0.1:53247 [200]: GET /View/back/meteo.php?action=admin
+[Thu Dec 10 07:57:28 2026] 127.0.0.1:53247 Closing

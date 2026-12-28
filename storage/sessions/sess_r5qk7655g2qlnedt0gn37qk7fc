@@ -1,0 +1,1 @@
+user_id|i:5;csrf_token|s:64:"74600b61c5c703b48e3ba9ce781196443f80e85f461810e4ae1f9aacacf35e1c";flash|a:2:{s:4:"type";s:7:"success";s:3:"msg";s:93:"Votre sentiment est enregistré. Associez-lui une image pour l’utiliser dans votre météo.";}
