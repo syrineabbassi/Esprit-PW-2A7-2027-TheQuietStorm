@@ -193,7 +193,7 @@ Relationship: one category contains zero or many exercises (0,N), and each exerc
 | Molka Miadi |Rendz-vous| manages the appointment booking |
 | Khalil Jarboui | météo émotionnelle | Track users' moods and emotions. |
 | Syrine Abbassi | 5 minutes de calm | Breathing and relaxation exercises. |
-| Fatma Ben Hlima | Forum | Personal letters and writing prompts. |
+| Fatma Ben Hlima | Cercle d'entraide| Personal letters and writing prompts. |
 | Meriem Houas | suivi d'addiction| Interactive journey through the addiction cycle. |
 | Mehdi Snoussi | évenements | event management. |
 
