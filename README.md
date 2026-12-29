@@ -72,7 +72,7 @@ The platform is organized into six modules.
 | 1 | **Rendez-vous** |appointment booking |
 | 2 | **Météo Emotionnelle** | Users log their daily emotional state through a symbolic weather metaphor. |
 | 3 | **5 min de calme** | Short breathing, relaxation and meditation exercises, organized by category, duration and level. |
-| 4 | **Forum** | A private space to write blogs and share with others. |
+| 4 | **Cercle d'entraide** | A private space to write blogs and share with others. |
 | 5 | **Suivi d'addiction** | An interactive walkthrough of the stages of the addiction cycle. |
 | 6 | **Evénéments** | event management. |
 
@@ -240,7 +240,6 @@ The visual identity is inspired by forest and nature: calm, serenity and reconne
 | Olive dark | `#3B4216` |
 | Mountain View | `#3B5226` |
 | Pine Grove | `#12281F` |
-| Navy Blue | `#0B3C5D` |
 
 **Typography:** an editorial serif font for titles, a readable sans-serif font for text.
 **Decorative elements:** thin lines, concentric patterns and overlays.
