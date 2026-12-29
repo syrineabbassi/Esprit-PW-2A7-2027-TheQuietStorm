@@ -1,0 +1,216 @@
+﻿.addiction-page {
+    --merlot: #5A334A;
+    --aubergine: #3A1F2D;
+    --prune: #6A5262;
+    --cream: #FBF8F2;
+    --limestone: #D9CFBD;
+    --taupe: #CBBFAA;
+    --eucalyptus: #7A917E;
+    --mountain: #4F6653;
+    --pine: #3A5140;
+    --bordeaux: #8E3B46;
+    font-family: var(--font);
+    color: #5A334A;
+    line-height: 1.6;
+}
+
+.addiction-page h1,
+.addiction-page h2,
+.addiction-page h3,
+.addiction-page h4,
+.addiction-page .bloom-magazine,
+.addiction-page .bloom-magazine *,
+.addiction-page .passport-cover h2,
+.addiction-page .passport-paper h3,
+.addiction-page .passport-card strong,
+.addiction-page .admin-kpi strong,
+.addiction-page .completion-indicator strong {
+    font-family: var(--font);
+}
+
+.addiction-page .hero,
+.addiction-page .stat-card,
+.addiction-page .content-card,
+.addiction-page .form-card,
+.addiction-page .stats-intro,
+.addiction-page .admin-panel,
+.addiction-page .bloom-cover,
+.addiction-page .bloom-panel {
+    background: #FBF8F2;
+    border: 1px solid #D9CFBD;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px -22px rgba(90,51,74,.5);
+}
+
+.addiction-page .container,
+.addiction-page .bloom-magazine {
+    width: 94%;
+    max-width: 1200px;
+}
+
+.addiction-page .ic-module-nav {
+    background: #FBF8F2;
+    border-bottom: 1px solid #D9CFBD;
+    color: #5A334A;
+}
+
+.addiction-page .ic-module-nav strong {
+    color: #5A334A;
+    font-size: 16px;
+}
+
+.addiction-page .ic-module-nav a {
+    color: #5A334A;
+    padding: 8px 12px;
+    margin: 0;
+    border-radius: 10px;
+}
+
+.addiction-page .ic-module-nav a.active {
+    background: #5A334A;
+    color: #F4EFE6;
+}
+
+.addiction-page .ic-module-nav a:hover:not(.active) {
+    background: #DCE5DD;
+}
+
+.addiction-page .btn-primary,
+.addiction-page .bloom-toolbar a,
+.addiction-page .bloom-toolbar button,
+.addiction-page .bloom-button {
+    background: #5A334A;
+    color: #F4EFE6;
+    border: 0;
+    border-radius: 10px;
+    font-family: var(--font);
+}
+
+.addiction-page .btn-secondary,
+.addiction-page .btn-edit {
+    background: #7A917E;
+    color: #2A1522;
+}
+
+.addiction-page .j-progress,
+.addiction-page .completion-indicator,
+.addiction-page .alert-success {
+    background: #DCE5DD;
+    color: #33503A;
+}
+
+.addiction-page .j-fill,
+.addiction-page .passport-progress div {
+    background: #55735C;
+}
+
+.addiction-page .stats-toolbar label,
+.addiction-page .stats-intro h1,
+.addiction-page .admin-kpi span,
+.addiction-page .admin-kpi strong,
+.addiction-page .admin-panel {
+    color: #5A334A;
+}
+
+.addiction-page .stats-toolbar select {
+    width: auto;
+    background: #FFFDF9;
+    color: #5A334A;
+    border-color: #D9CFBD;
+}
+
+.addiction-page .admin-kpi,
+.addiction-page .bloom-stats article {
+    background: #FBF8F2;
+    border-top: 4px solid #7A917E;
+}
+
+.addiction-page .bloom-magazine,
+.addiction-page .bloom-cover h1,
+.addiction-page .bloom-panel h2,
+.addiction-page .bloom-stats strong {
+    color: #5A334A;
+}
+
+.addiction-page .bloom-track {
+    background: #DCE5DD;
+}
+
+.addiction-page .bloom-bar {
+    background: linear-gradient(to top,#4F6653,#7A917E);
+}
+
+.addiction-page .bloom-insight {
+    background: #DCE5DD;
+    color: #33503A;
+    border-color: #7A917E;
+}
+
+.addiction-page .bloom-insight h2 {
+    color: #33503A;
+}
+
+.addiction-page .bloom-reward,
+.addiction-page #passeport.passport-modern,
+.addiction-page .passport-reveal {
+    background: #5A334A;
+    color: #F4EFE6;
+}
+
+.addiction-page .bloom-reward h3,
+.addiction-page .passport-reward-content h3 {
+    color: #E8D2A6;
+}
+
+.addiction-page .passport-paper {
+    background: #FBF8F2;
+    color: #5A334A;
+}
+
+.addiction-page .passport-paper h3 {
+    color: #5A334A;
+}
+
+.addiction-page .is-earned .passport-seal {
+    background: #DCE5DD;
+}
+
+.addiction-page .passport-card {
+    background: #4F6653;
+    color: #F4EFE6;
+}
+
+.addiction-page .bloom-quote {
+    background: #FBF8F2;
+    color: #5A334A;
+}
+
+.addiction-page #objectif-journal {
+    max-width: 520px;
+}
+
+.addiction-page footer {
+    color: #6A5262;
+}
+
+@media print {
+    body.addiction-page.bloom-page {
+        background: white !important;
+    }
+
+    .ic-navigation {
+        display: none !important;
+    }
+
+    .addiction-page .bloom-magazine {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.addiction-page #passeport .passport-reward-content h3 {
+    color: #E8D2A6;
+}
+

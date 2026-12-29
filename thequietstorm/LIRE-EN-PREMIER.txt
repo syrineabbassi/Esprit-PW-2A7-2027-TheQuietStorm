@@ -1,0 +1,9 @@
+The Quiet Storm — version intégrée 9918
+
+1. Dans XAMPP, démarrer Apache et MySQL.
+2. Ouvrir http://localhost/quietstorm/
+3. Se connecter avec un compte du module Khalil. Le rôle détermine le menu disponible.
+
+Le dossier modules/meteo contient le module de Khalil. La connexion et la session sont communes aux six modules.
+La base quietstorm_9918 est déjà installée sur ce PC. Ne pas réimporter le SQL ici.
+Sur un autre PC, copier ce dossier dans htdocs puis importer sql/installation_test.sql dans phpMyAdmin pour une installation neuve. Ce fichier installe les données de démonstration du projet, sans les comptes ni le journal personnel copiés localement. Pour retrouver les données locales, exporter la base quietstorm_9918 dans phpMyAdmin et utiliser cet export à la place.

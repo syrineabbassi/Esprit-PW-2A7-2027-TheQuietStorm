@@ -1,0 +1,23 @@
+# Données générées localement (ne pas publier)
+storage/*
+!storage/.gitkeep
+!storage/.htaccess
+assets/uploads/*
+!assets/uploads/.gitkeep
+modules/safespace/assets/uploads/*
+!modules/safespace/assets/uploads/.gitkeep
+*.log
+*.zip
+.env
+
+# Protection des donnees locales
+**/storage/**
+!**/storage/.gitkeep
+!**/storage/.htaccess
+**/uploads/**
+!**/uploads/**/
+!**/uploads/**/.gitkeep
+!**/uploads/**/.htaccess
+*.log
+*.zip
+.env

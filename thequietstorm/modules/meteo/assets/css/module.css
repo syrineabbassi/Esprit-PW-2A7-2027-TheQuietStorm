@@ -1,0 +1,61 @@
+/* Compléments du module météo au thème de l'équipe */
+:root{--merlot:var(--aub);--taupe:var(--line);--prune:var(--aub)}
+.qs-wide{max-width:1200px}
+.auth .container{max-width:460px}
+.card h1{font-size:1.55rem;margin:0 0 20px}
+.card h2{font-size:1.3rem}
+.card h3{font-size:1.1rem}
+nav span{align-items:center}
+.logout{margin:0 0 0 16px}
+.logout button{font:inherit;font-weight:500;color:inherit;background:none;padding:0;margin:0}
+.logout button:hover{text-decoration:underline;color:white}
+.panel,.emotional-panel,.sentiment-card,.meteo-card{background:#fffdf9;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.panel,.emotional-panel{padding:20px;margin:18px 0}
+.panel>:first-child,.emotional-panel>:first-child,.today-card>:first-child{margin-top:0}
+.panel>:last-child,.emotional-panel>:last-child{margin-bottom:0}
+.emotional-hero{background:rgba(122,145,126,.1);border:1px solid var(--line);border-radius:14px;color:var(--aub);padding:24px;margin:20px 0;gap:24px;align-items:center}
+.emotional-hero h2,.emotional-hero a,.today-card h3,.reprise-note strong,.reprise-note p{color:var(--aub)}
+.emotional-hero h2{font-size:clamp(1.35rem,3vw,2rem);margin:8px 0}
+.emotional-hero .eyebrow,.eyebrow{font-size:.8rem;letter-spacing:.08em;font-weight:700;color:#4f6653}
+.today-card,.reprise-note{background:#fffdf9;border:1px solid var(--line);padding:18px;border-radius:12px}
+.today-card h3{margin:6px 0}
+.today-card .btn{background:var(--aub);color:var(--beige)}
+.text-link{margin-right:16px}
+.meteo-card h2{margin:4px 0}
+.meteo-card img,.meteo-hero,.meteo-thumb{border-radius:10px}
+.meteo-card img{border-radius:12px 12px 0 0}
+.meteo-card>div{padding:18px}
+.meteo-card:hover{border-color:var(--sage);box-shadow:0 10px 24px -18px var(--aub)}
+.meteo-steps{gap:8px;margin:20px 0}
+.meteo-steps li{padding:8px 14px}
+.actions{gap:8px;margin:12px 0}
+.actions .btn,.actions button{margin:0}
+.btn-ghost{background:var(--sage);color:#21121c}
+.btn-small{font-size:13px;padding:7px 13px}
+.btn-danger{background:#8e3b46}
+.btn-full{width:100%}
+.small,.muted{font-size:.9rem;color:var(--muted)}
+.error{color:#8e3b46}
+.flash.error{color:#7a2b35}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--sage)}
+.subnav{padding:12px 16px;margin:16px 0;background:#e5ebe3;justify-content:flex-start;border-radius:10px}
+.subnav a,.subnav a:hover{color:var(--aub);margin:0}
+.table-scroll{max-width:100%;overflow-x:auto}
+td{overflow-wrap:anywhere;max-width:350px}
+.stat-line{display:flex;gap:20px;flex-wrap:wrap}
+.stat-line strong{display:block;font-size:1.6rem}
+.impact-grid strong,.week-total strong{font-family:var(--font);font-weight:700}
+.site-footer{font-size:.88rem;text-align:center;color:var(--muted);background:var(--card);padding:12px}
+.site-footer p{margin:0}
+.card,.panel,.today-card,.emotional-panel,.meteo-confirm>*{min-width:0}
+.card{overflow-wrap:anywhere}
+img{max-width:100%}
+@media(max-width:700px){
+  nav{padding:14px 16px}
+  .logout{margin:0}
+  .container{margin:18px auto;padding:0 10px}
+  .card,.auth .card,.panel,.emotional-panel,.emotional-hero{padding:16px}
+  .actions .btn{font-size:.9rem;padding:9px 12px}
+  .week-heading{flex-wrap:wrap}
+  .meteo-steps li{padding:6px}
+}
