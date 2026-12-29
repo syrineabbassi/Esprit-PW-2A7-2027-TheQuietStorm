@@ -65,21 +65,22 @@ It is aimed at:
 
 ## Features
 
-The platform is organized into six modules.
+The platform brings six modules together in one site, with one login, one database and one design. The interface is in French.
 
-| # | Module | Description |
-|---|--------|-------------|
-| 1 | **Rendez-vous** |appointment booking |
-| 2 | **Météo Emotionnelle** | Users log their daily emotional state through a symbolic weather metaphor. |
-| 3 | **5 min de calme** | Short breathing, relaxation and meditation exercises, organized by category, duration and level. |
-| 4 | **Cercle d'entraide** | A private space to write blogs and share with others. |
-| 5 | **Suivi d'addiction** | An interactive walkthrough of the stages of the addiction cycle. |
-| 6 | **Evénéments** | event management. |
+| # | Module | What users can do | Advanced features |
+|---|--------|-------------------|-------------------|
+| 1 | **Météo émotionnelle** (Emotional weather) | Pick the weather picture that matches their day, add a note and keep a journal. | Weekly summary, personal feelings and cards, cards proposed to the shared catalogue, messages triggered by repeated feelings. |
+| 2 | **5 min de calme** (5 minutes of calm) | Follow short breathing, relaxation and meditation exercises, filtered by category, level and duration. | Timer, voice guide, category statistics, CSV and PDF export. |
+| 3 | **Cycle invisible** (Addiction tracking) | Set a personal goal and record activities. | Two-chapter path, wellness passport with a reward, weekly report, statistics with CSV export. |
+| 4 | **Rendez-vous** (Appointments) | Choose a professional and a date, then follow the request. | Booking assistant that understands simple sentences (local rules, no external service), calendar, consultation report by the doctor. |
+| 5 | **Cercle d'entraide** (Support circle) | Publish a message under a nickname, reply, support, search, filter and sort. | Voice dictation, automatic masking of banned words, automatic hiding after 3 reports, limit on repeated posting, moderation and statistics. |
+| 6 | **Événements** (Events) | Browse sponsored events, book a place, propose an event. | Waiting list with automatic promotion, sponsor levels, charts, CSV export of participants. |
 
-The platform has two parts:
+There are three roles:
 
-- **Front Office:** the visible part, for visitors and users.
-- **Back Office:** restricted to administrators and authorized users.
+- **Member** (`utilisateur`): uses the six modules under a nickname.
+- **Doctor** (`medecin`): approved by an administrator; manages their appointments, and takes part in the support circle and events.
+- **Administrator** (`admin`): manages accounts and the Back Office of every module.
 
 ---
 
@@ -89,7 +90,7 @@ The platform has two parts:
 |-------|------------|
 | Front end | HTML5, CSS3, JavaScript |
 | Back end | PHP (object-oriented, MVC architecture) |
-| Database | MySQL, accessed through PDO |
+| Database | MySQL / MariaDB, accessed through PDO |
 | Local server | XAMPP (Apache, PHP, MySQL) |
 | Version control | Git and GitHub |
 | Editor | Visual Studio Code |
@@ -102,45 +103,57 @@ The project follows the **MVC (Model, View, Controller)** pattern.
 
 ```
 Esprit-PW-2A7-2027-TheQuietStorm/
-├── config/            # Database connection (PDO)
-├── controller/        # Controllers, one or more per module
-├── model/             # Entity classes and database access
-├── view/
-│   ├── front/         # Front Office (users)
-│   └── back/          # Back Office (administration)
-├── assets/
-│   ├── css/           # Stylesheets
-│   ├── js/            # JavaScript files
-│   └── images/        # Images and icons
-├── database/          # SQL scripts
-├── index.php          # Entry point
-└── README.md
+├── README.md
+└── thequietstorm/              # The integrated website
+    ├── index.php               # Entry point
+    ├── installer.php           # Creates the database (local use only)
+    ├── config.php              # Settings and PDO connection
+    ├── controller/             # Accounts, appointments, support circle
+    ├── model/                  # Entity classes and support circle queries
+    ├── helpers/                # Sessions, CSRF, access control, validation, e-mail
+    ├── view/
+    │   ├── front/              # Front Office (members and doctors)
+    │   └── back/               # Back Office (administration)
+    ├── modules/                # Modules that keep their own MVC folders
+    │   ├── meteo/              # Météo émotionnelle
+    │   ├── safespace/          # 5 min de calme
+    │   ├── addiction/          # Cycle invisible
+    │   └── sponsor/            # Événements
+    ├── assets/                 # Shared CSS, JavaScript and images
+    ├── sql/                    # Database scripts
+    └── docs/                   # Integration notes
 ```
+
+The `.zip` files at the root are earlier individual deliveries, kept as history.
 
 | Part | Role |
 |------|------|
-| **Model** | Talks to the database with PDO and represents the data. |
-| **View** | HTML and CSS pages that display the data. |
-| **Controller** | Receives the request, calls the model, then chooses the view. |
+| **Model** | Represents the data. |
+| **View** | HTML pages that display the data. |
+| **Controller** | Receives the request, checks it, works with the data, then shows a page or redirects. |
 
-Request flow: **URL → `index.php` → Controller → Model → Controller → View**.
+**Security:** hashed passwords, prepared PDO statements, escaped output, CSRF token on forms, role checks on protected pages, account lock after 5 failed logins, session timeout after 30 minutes.
 
 ---
 
 ## Database
 
-- Database name: `quiet_storm`
-- Script: `database/quiet_storm.sql`
+- Database name: `quietstorm_9918`
+- Full installation script: `thequietstorm/sql/installation_test.sql`
+- Demo events and sponsors: `thequietstorm/sql/demo_sponsor.sql`
 - Default local connection: host `localhost`, user `root`, empty password.
 
-Example, module *5 Minutes Safe Space*:
+| Module | Tables |
+|--------|--------|
+| Accounts | `user`, `login_log`, `password_reset`, `compte_supprime` |
+| Météo émotionnelle | `sentiment`, `sentiment_regle`, `meteo_scenario`, `meteo`, `meteo_proposition` |
+| 5 min de calme | `categorie`, `exercice` |
+| Cycle invisible | `progression`, `suivi` |
+| Rendez-vous | `rendez_vous`, `consultation` |
+| Cercle d'entraide | `forum_post`, `forum_reply`, `forum_report`, `forum_soutien` |
+| Événements | `sponsor`, `evenement`, `inscription` |
 
-| Table | Main columns |
-|-------|--------------|
-| `categorie` | `id_categorie` (PK), `nom_categorie`, `description`, `icone` |
-| `exercice` | `id_exercice` (PK), `nom_exercice`, `description`, `duree`, `instructions`, `image`, `niveau`, `id_categorie` (FK) |
-
-Relationship: one category contains zero or many exercises (0,N), and each exercise belongs to exactly one category (1,1).
+All modules share the same `user` table. For example, one member can write many posts, and one post can receive many replies.
 
 ---
 
@@ -148,41 +161,38 @@ Relationship: one category contains zero or many exercises (0,N), and each exerc
 
 ### Prerequisites
 
-- [XAMPP](https://www.apachefriends.org/) (Apache, PHP and MySQL)
+- [XAMPP](https://www.apachefriends.org/) with PHP 8.1 or later (Apache, PHP and MySQL)
 - [Git](https://git-scm.com/)
-- [Visual Studio Code](https://code.visualstudio.com/)
 
 ### Installation
 
 1. **Start the services.** In the XAMPP Control Panel, start **Apache** and **MySQL**.
 
-2. **Clone the repository** into the `htdocs` folder:
+2. **Get the code**, then copy the `thequietstorm` folder directly into `C:\xampp\htdocs`:
 
    ```bash
-   cd C:\xampp\htdocs
    git clone https://github.com/syrineabbassi/Esprit-PW-2A7-2027-TheQuietStorm.git
-   cd Esprit-PW-2A7-2027-TheQuietStorm
    ```
 
-3. **Create the database.**
-   - Open `http://localhost/phpmyadmin`.
-   - Click **Import**, choose `database/quiet_storm.sql`, then click **Import**.
+   You should have `C:\xampp\htdocs\thequietstorm\index.php`.
 
-4. **Check the connection settings** in `config/` if your MySQL user or password is different from the default.
+3. **Create the database.** Open `http://localhost/thequietstorm/installer.php` and click **Installer la base**. It creates the tables, the administrator account and the demo events.
 
-5. **Open the application:**
+4. **Check the settings** in `thequietstorm/config.php` if your MySQL user or password is different from the default.
 
-   ```
-   http://localhost/Esprit-PW-2A7-2027-TheQuietStorm/
-   ```
+5. **Open the application:** `http://localhost/thequietstorm/`
+
+The local administrator account is described in `thequietstorm/README.md`. Change its password after the first login. This setup is for local use only: do not put it online as it is.
+
+Voice dictation needs Chrome or Edge, a microphone and an internet connection.
 
 ### Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
-| "Not Found" page | The project folder is not directly inside `htdocs`, or it is nested twice. |
-| "Erreur de connexion" | MySQL is not started, or the database name, user or password is wrong. |
-| Page shows no data | The SQL script was not imported. |
+| "Not Found" page, or a page without design | The `thequietstorm` folder is not directly inside `htdocs`. |
+| "Erreur de connexion à la base de données" | MySQL is not started, the database is not installed, or the user or password in `config.php` is wrong. |
+| No events in the catalogue | The demo events are in the past, or the demo script was not imported. |
 
 ---
 
@@ -190,59 +200,50 @@ Relationship: one category contains zero or many exercises (0,N), and each exerc
 
 | Student | Module | Responsibility |
 |---------|--------|----------------|
-| Molka Miadi |Rendz-vous| manages the appointment booking |
-| Khalil Jarboui | météo émotionnelle | Track users' moods and emotions. |
-| Syrine Abbassi | 5 minutes de calm | Breathing and relaxation exercises. |
-| Fatma Ben Hlima | Cercle d'entraide| Personal letters and writing prompts. |
-| Meriem Houas | suivi d'addiction| Interactive journey through the addiction cycle. |
-| Mehdi Snoussi | évenements | event management. |
+| Khalil Jarboui | Météo émotionnelle | Emotional weather journal, feelings, cards and weekly summary. |
+| Syrine Abbassi | 5 min de calme | Breathing and relaxation exercises, voice guide, category statistics. |
+| Meriem Houas | Cycle invisible | Addiction tracking path, wellness passport, weekly report. |
+| Molka Miadi | Rendez-vous | Appointment booking, booking assistant, doctor's space. |
+| Fatma Ben Halima | Cercle d'entraide | Support circle: posts, replies, support, voice dictation, reports and moderation. |
+| Mehdi Snoussi | Événements | Events, sponsors, bookings and waiting list. |
 
 ---
 
 ## Git Workflow
 
-Each student works on their own branch and never pushes directly to `main`.
+Each module was developed on its own branch, then assembled into the integrated version in `thequietstorm/`.
 
-```bash
-git checkout -b feature/<module-name>     # create your branch
-git add .
-git commit -m "Short and clear description"
-git push -u origin feature/<module-name>
-```
+| Branch | Content |
+|--------|---------|
+| `inscription` | Météo émotionnelle |
+| `feature/safe-space` | 5 min de calme |
+| `feature/membre-3` | Cycle invisible |
+| `feature/molka` | Rendez-vous |
+| `feature/forum-module` | Cercle d'entraide |
+| `sponsor` | Événements |
+| `integration/quiet-storm` | First version with the six modules together |
+| `main` | Current integrated version |
 
-Then open a **Pull Request** on GitHub so the team can review it before merging into `main`.
-
-Before starting to work each day:
-
-```bash
-git checkout main
-git pull
-git checkout feature/<module-name>
-git merge main
-```
+To see each person's commits, open the repository's **Branches** page and choose a branch.
 
 ---
 
 ## Design Guidelines
 
-The visual identity is inspired by forest and nature: calm, serenity and reconnection with oneself.
+The visual identity is inspired by nature after the storm: calm, soft and reassuring. All modules share the same theme (`thequietstorm/assets/theme.css`).
 
-| Color | Hex |
-|-------|-----|
-| Merlot | `#350B1B` |
-| Aubergine | `#451437` |
-| Prune | `#6B3A5B` |
-| Bordeaux | `#6B2430` |
-| Cream | `#F1EAD2` |
-| Limestone | `#D8C79B` |
-| Taupe | `#B39F86` |
-| Eucalyptus | `#7E8D6B` |
-| Olive dark | `#3B4216` |
-| Mountain View | `#3B5226` |
-| Pine Grove | `#12281F` |
+| Color | Hex | Use |
+|-------|-----|-----|
+| Aubergine | `#5A334A` | Titles, text, main buttons |
+| Deep aubergine | `#3A1F2D` | Administration menu |
+| Sage | `#7A917E` | Accents |
+| Soft sage | `#E4EAE1` | Highlighted areas |
+| Beige | `#F4EFE6` | Text on dark areas |
+| Light beige | `#EBE2D3` | Page background |
+| Off-white | `#F8F1E4` | Cards |
 
-**Typography:** an editorial serif font for titles, a readable sans-serif font for text.
-**Decorative elements:** thin lines, concentric patterns and overlays.
+**Typography:** Newsreader for titles, DM Sans for text.
+**Pictures:** one painted banner per module, in the same style.
 
 ---
 
@@ -261,13 +262,14 @@ The visual identity is inspired by forest and nature: calm, serenity and reconne
 
 - [x] Analysis of existing platforms, use cases and graphic identity
 - [x] MVC project structure
-- [ ] CRUD operations for each module
-- [ ] Form validation and security
-- [ ] Mobile version
+- [x] CRUD operations for each module
+- [x] Form validation and security
+- [x] Integration of the six modules
+- [x] Community space with moderation (Cercle d'entraide)
+- [x] Layout adapted to phones
 - [ ] More resources and partnerships in Tunisia
 - [ ] Progressive Arabic content
 - [ ] Smarter recommendations
-- [ ] Community space, only once human moderation and suitable safety procedures are available
 
 ---
 
