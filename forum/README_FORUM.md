@@ -76,6 +76,10 @@ sql/forum_autonome.sql, demo_data.sql ⚙ AUTONOME                 sql/migration
 - Après 3 signalements en attente, le contenu est masqué automatiquement ; l'administrateur peut le rétablir ou le supprimer.
 - La suppression d'une publication supprime ses réponses et les signalements associés.
 
+### Règle métier avancée : dictée vocale
+Sur les champs marqués `data-dictee` (titre, message, réponses), le bouton « Dicter avec le micro » écoute la voix en français (`fr-FR`) et écrit le texte dans le champ : `initDictee()` dans `assets/forum.js`, avec l'API `SpeechRecognition` du navigateur (aucun serveur, aucune installation). Le texte dicté passe ensuite par les mêmes contrôles que le texte tapé (JS, PHP, mots interdits).
+À savoir pour la démo : navigateur **Chrome ou Edge**, connexion internet, micro autorisé (sur `localhost`, c'est accepté sans HTTPS). Sur un navigateur non compatible (Firefox), le bouton n'apparaît pas et on tape normalement.
+
 ### Pistes de règles métier avancées à présenter au coaching
 - Détecter les doublons ou le spam répétitif dans les publications et réponses.
 - Ajouter une réponse « meilleure réponse » ou un statut de résolution pour les demandes d'entraide.

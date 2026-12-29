@@ -29,10 +29,10 @@ $action = BASE_URL . '/controller/ForumController.php?action=' . ($post ? 'updat
       <?php foreach (forumCategories() as $k => $l): ?><option value="<?= e($k) ?>" <?= $v['categorie'] === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?>
     </select>
     <label for="titre">Titre</label>
-    <input id="titre" name="titre" required data-single-line data-min="<?= FORUM_TITRE_MIN ?>" data-max="<?= FORUM_TITRE_MAX ?>" data-label="Le titre" value="<?= e($v['titre']) ?>" autocomplete="off">
+    <input id="titre" name="titre" data-dictee required data-single-line data-min="<?= FORUM_TITRE_MIN ?>" data-max="<?= FORUM_TITRE_MAX ?>" data-label="Le titre" value="<?= e($v['titre']) ?>" autocomplete="off">
     <span class="counter" data-counter-for="titre"></span>
     <label for="contenu">Message</label>
-    <textarea id="contenu" name="contenu" class="forum-text" required data-min="<?= FORUM_POST_MIN ?>" data-max="<?= FORUM_POST_MAX ?>" data-label="Le message"><?= e($v['contenu']) ?></textarea>
+    <textarea id="contenu" name="contenu" class="forum-text" data-dictee required data-min="<?= FORUM_POST_MIN ?>" data-max="<?= FORUM_POST_MAX ?>" data-label="Le message"><?= e($v['contenu']) ?></textarea>
     <span class="counter" data-counter-for="contenu"></span>
     <p class="muted">Ne partagez pas d'informations qui permettraient de vous identifier (nom, adresse, téléphone).</p>
     <button><?= $post ? 'Enregistrer' : 'Publier' ?></button>

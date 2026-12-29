@@ -255,3 +255,10 @@ textarea.forum-text {
         grid-template-columns: 100px 1fr 32px
     }
 }
+
+.dictee-barre { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 6px 0; }
+.dictee-btn { margin-top: 0; }
+.dictee-btn.actif { background: var(--aub); color: var(--beige); }
+.dictee-btn.actif::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #E57373; animation: dictee-pulse 1s infinite; }
+@keyframes dictee-pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .dictee-btn.actif::before { animation: none; } }

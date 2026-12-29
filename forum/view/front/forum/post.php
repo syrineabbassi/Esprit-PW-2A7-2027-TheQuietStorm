@@ -64,7 +64,7 @@ $why = $p['masque_par'] === 'auto' ? 'masquée automatiquement après plusieurs 
             <details class="forum-box" <?= $oldEdit && $oldEdit['id'] == $r['id_reply'] ? 'open' : '' ?>><summary>Modifier</summary>
               <form method="post" data-forum action="<?= $ctl ?>?action=updateReply"><?= csrfField() ?><input type="hidden" name="id" value="<?= (int)$r['id_reply'] ?>">
                 <label for="edit-<?= (int)$r['id_reply'] ?>">Votre réponse</label>
-                <textarea id="edit-<?= (int)$r['id_reply'] ?>" name="contenu" required data-min="<?= FORUM_REPLY_MIN ?>" data-max="<?= FORUM_REPLY_MAX ?>" data-label="La réponse"><?= e($oldEdit && $oldEdit['id'] == $r['id_reply'] ? $oldEdit['contenu'] : $r['contenu']) ?></textarea>
+                <textarea id="edit-<?= (int)$r['id_reply'] ?>" name="contenu" data-dictee required data-min="<?= FORUM_REPLY_MIN ?>" data-max="<?= FORUM_REPLY_MAX ?>" data-label="La réponse"><?= e($oldEdit && $oldEdit['id'] == $r['id_reply'] ? $oldEdit['contenu'] : $r['contenu']) ?></textarea>
                 <span class="counter" data-counter-for="edit-<?= (int)$r['id_reply'] ?>"></span>
                 <button class="btn-sm">Enregistrer</button></form></details>
           <?php endif; ?>
@@ -81,7 +81,7 @@ $why = $p['masque_par'] === 'auto' ? 'masquée automatiquement après plusieurs 
     <hr>
     <form method="post" data-forum id="repondre" action="<?= $ctl ?>?action=reply"><?= csrfField() ?><input type="hidden" name="id_post" value="<?= $id ?>">
       <label for="contenu">Votre réponse</label>
-      <textarea id="contenu" name="contenu" required data-min="<?= FORUM_REPLY_MIN ?>" data-max="<?= FORUM_REPLY_MAX ?>" data-label="La réponse" placeholder="Écrivez avec bienveillance…"><?= e($oldReply) ?></textarea>
+      <textarea id="contenu" name="contenu" data-dictee required data-min="<?= FORUM_REPLY_MIN ?>" data-max="<?= FORUM_REPLY_MAX ?>" data-label="La réponse" placeholder="Écrivez avec bienveillance…"><?= e($oldReply) ?></textarea>
       <span class="counter" data-counter-for="contenu"></span>
       <button>Répondre</button>
     </form>

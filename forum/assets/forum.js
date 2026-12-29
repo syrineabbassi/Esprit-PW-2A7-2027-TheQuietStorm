@@ -133,7 +133,100 @@
         });
     }
 
+
+    var dicteeActive = null;
+
+    function initDictee() {
+        var Reconnaissance = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Reconnaissance) {
+            return;
+        }
+
+        Array.prototype.forEach.call(document.querySelectorAll('[data-dictee]'), function (champ) {
+            var bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'btn btn-grey dictee-btn';
+            bouton.textContent = 'Dicter avec le micro';
+            bouton.setAttribute('aria-pressed', 'false');
+
+            var etat = document.createElement('span');
+            etat.className = 'muted dictee-etat';
+            etat.setAttribute('role', 'status');
+
+            var barre = document.createElement('div');
+            barre.className = 'dictee-barre';
+            barre.appendChild(bouton);
+            barre.appendChild(etat);
+            champ.insertAdjacentElement('beforebegin', barre);
+
+            var reco = null;
+            var enCours = false;
+            var erreur = '';
+
+            bouton.addEventListener('click', function () {
+                if (enCours) {
+                    reco.stop();
+                    return;
+                }
+
+                if (dicteeActive) {
+                    dicteeActive.stop();
+                }
+
+                erreur = '';
+                reco = new Reconnaissance();
+                reco.lang = 'fr-FR';
+                reco.continuous = true;
+                reco.interimResults = false;
+
+                reco.onstart = function () {
+                    enCours = true;
+                    dicteeActive = reco;
+                    bouton.textContent = 'Arrêter la dictée';
+                    bouton.classList.add('actif');
+                    bouton.setAttribute('aria-pressed', 'true');
+                    etat.textContent = 'Je vous écoute… parlez.';
+                };
+
+                reco.onresult = function (event) {
+                    for (var i = event.resultIndex; i < event.results.length; i++) {
+                        if (event.results[i].isFinal) {
+                            var texte = event.results[i][0].transcript.trim();
+                            if (champ.value !== '' && !/\s$/.test(champ.value)) {
+                                champ.value = champ.value + ' ';
+                            }
+                            champ.value = champ.value + texte;
+                            champ.dispatchEvent(new Event('input', { bubbles: true }));
+                        }
+                    }
+                };
+
+                reco.onerror = function (event) {
+                    if (event.error === 'not-allowed') {
+                        erreur = 'Micro refusé : autorisez-le dans le navigateur.';
+                    } else if (event.error === 'no-speech') {
+                        erreur = 'Aucune voix détectée.';
+                    } else {
+                        erreur = 'La dictée a échoué (' + event.error + ').';
+                    }
+                };
+
+                reco.onend = function () {
+                    enCours = false;
+                    dicteeActive = null;
+                    bouton.textContent = 'Dicter avec le micro';
+                    bouton.classList.remove('actif');
+                    bouton.setAttribute('aria-pressed', 'false');
+                    etat.textContent = erreur || 'Dictée terminée : relisez votre texte avant de publier.';
+                };
+
+                reco.start();
+            });
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
+        initDictee();
         Array.prototype.forEach.call(document.querySelectorAll('form[data-forum]'), function (form) {
             initForm(form);
         });
