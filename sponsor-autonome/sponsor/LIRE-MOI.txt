@@ -1,0 +1,4 @@
+MODULE SPONSOR — CRUD (sponsor + événement) et règles métier simples
+Voir GUIDE-SPONSOR.md. Démarrage : DEMARRER-LE-MODULE.cmd puis http://localhost:8003
+Comptes : sponsor.admin@quietstorm.test (Back Office) / sponsor.user@quietstorm.test (Front Office)
+Mot de passe : SponsorDemo2026!
